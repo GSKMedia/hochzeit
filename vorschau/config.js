@@ -5,7 +5,7 @@
 window.HOCHZEIT = {
   // Web-App-URL aus Google Apps Script (siehe ANLEITUNG.md).
   // Solange das leer ist, läuft die Seite im Demo-Modus und speichert nur im eigenen Browser.
-  SCRIPT_URL: "",
+  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbyO-wXfRNIV8zZq4xuZa4Lv8AvNPQXdM0qfSS9iMH2wQxaIYwad9EVshUEp-zfA8JY/exec",
 
   // Öffentliche Adresse der Seite (für WhatsApp-Erinnerungen und Tisch-QR-Codes)
   seite: "https://gskmedia.github.io/hochzeit/",
