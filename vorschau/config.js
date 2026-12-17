@@ -46,7 +46,8 @@ window.HOCHZEIT = {
     { zeit: "15:00", titel: "Ankommen", text: "Empfang im Beverland Resort. Ab jetzt könnt ihr eure Zimmer beziehen." },
     { zeit: "15:30", titel: "Freie Trauung", text: "Wir geben uns das Ja-Wort unter freiem Himmel. Spielt das Wetter nicht mit, ziehen wir ins Zelt um." },
     { zeit: "danach", titel: "Empfang & Glückwünsche", text: "Anstoßen, umarmen, Fotos. Dazu gibt es kleine Häppchen.", offen: true },
-    { zeit: "abends", titel: "Dinner & Feier", text: "Essen, Reden, Tanzen bis in die Nacht.", offen: true }
+    { zeit: "abends", titel: "Dinner & Feier", text: "Essen, Reden, Tanzen bis in die Nacht.", offen: true },
+    { zeit: "nachts", titel: "Mitternachtssnack", text: "Eine kleine Stärkung für alle, die noch tanzen.", offen: true }
   ],
 
   dresscode: "Sommerlich schick",
