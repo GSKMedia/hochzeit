@@ -99,7 +99,16 @@
   .leiste nav a:not(.knopf){ font-size:12px; letter-spacing:.24em; text-transform:uppercase; text-decoration:none; color:var(--grau); }
   .leiste nav a:not(.knopf):hover{ color:var(--tinte); }
   .leiste .knopf{ min-height:40px; padding:0 20px; font-size:12px; }
-  @media (max-width:860px){ .leiste nav a:not(.knopf){ display:none; } }
+  .burger{ display:none; width:44px; height:44px; margin-right:-10px; border:0; background:none; cursor:pointer; padding:0; flex-direction:column; align-items:center; justify-content:center; gap:5px; }
+  .burger i{ display:block; width:22px; height:1.5px; background:var(--tinte); transition:transform .3s var(--weich), opacity .2s; }
+  .burger[aria-expanded="true"] i:nth-child(1){ transform:translateY(6.5px) rotate(45deg); }
+  .burger[aria-expanded="true"] i:nth-child(2){ opacity:0; }
+  .burger[aria-expanded="true"] i:nth-child(3){ transform:translateY(-6.5px) rotate(-45deg); }
+  .hmenue{ position:absolute; top:64px; left:0; right:0; background:rgba(251,249,244,.98); border-bottom:1px solid var(--linie); padding:8px var(--rand) 22px; box-shadow:0 24px 40px -28px rgba(42,43,37,.35); }
+  .hmenue a{ display:block; padding:14px 0; border-bottom:1px solid var(--linie); font-family:var(--serif); font-size:26px; line-height:1.2; text-decoration:none; }
+  .hmenue a:last-child{ border-bottom:0; color:var(--gold-tief); font-style:italic; }
+  @media (max-width:860px){ .leiste nav a:not(.knopf){ display:none; } .burger{ display:flex; } .leiste nav{ gap:14px; } }
+  @media (min-width:861px){ .hmenue{ display:none !important; } }
 
   /* ---------- Hero ---------- */
   .hero{ min-height:100vh; min-height:100svh; padding:clamp(28px,5vw,56px) 0; display:flex; align-items:center; }
@@ -381,7 +390,15 @@
     <a href="#ort">Anreise</a>
     <a href="#trauzeugen">Trauzeugen</a>
     <a href="#antwort" class="knopf">Antworten</a>
+    <button type="button" class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menue"><i></i><i></i><i></i></button>
   </nav>
+  <div class="hmenue" id="menue" hidden>
+    <a href="#tag">Der Tag</a>
+    <a href="#ort">Anreise</a>
+    <a href="#uebernachtung">Übernachtung</a>
+    <a href="#trauzeugen">Trauzeugen</a>
+    <a href="#antwort">Antworten</a>
+  </div>
 </header>
 
 <main id="start">
@@ -457,7 +474,7 @@
           <button class="knopf leer" id="kalender" type="button">In den Kalender</button>
         </div>
       </div>
-      <aside class="karte-uebernacht" aria-labelledby="h-uebernacht">
+      <aside class="karte-uebernacht" id="uebernachtung" aria-labelledby="h-uebernacht">
         <h3 id="h-uebernacht">Bleibt über Nacht</h3>
         <ul class="fakten">
           <li><span>Zimmer beziehen</span><b>ab 15:00 Uhr</b></li>
@@ -618,7 +635,13 @@
 
   // Kopfleiste nach dem Hero
   const leiste = $("#leiste");
-  new IntersectionObserver(([e]) => leiste.classList.toggle("an", !e.isIntersecting), { threshold:0.05 }).observe($(".hero"));
+  const burger = $("#burger"), menue = $("#menue");
+  function menueZu(){ menue.hidden = true; burger.setAttribute("aria-expanded", "false"); burger.setAttribute("aria-label", "Menü öffnen"); }
+  burger.addEventListener("click", () => { const auf = menue.hidden; menue.hidden = !auf; burger.setAttribute("aria-expanded", String(auf)); burger.setAttribute("aria-label", auf ? "Menü schließen" : "Menü öffnen"); });
+  menue.addEventListener("click", e => { if(e.target.closest("a")) menueZu(); });
+  document.addEventListener("keydown", e => { if(e.key === "Escape" && !menue.hidden){ menueZu(); burger.focus(); } });
+  document.addEventListener("click", e => { if(!menue.hidden && !e.target.closest("#leiste")) menueZu(); });
+  new IntersectionObserver(([e]) => { leiste.classList.toggle("an", !e.isIntersecting); if(e.isIntersecting) menueZu(); }, { threshold:0.05 }).observe($(".hero"));
 
   // Countdown
   const ziel = new Date(C.datumISO).getTime();
