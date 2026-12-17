@@ -57,7 +57,7 @@ window.HOCHZEIT = {
 
   // Trauzeugen. Telefonnummern international ohne Leerzeichen, z. B. "+4915112345678".
   trauzeugen: [
-    { name: "Katy Simon",        rolle: "Trauzeugin von Alina", telefon: "+4915785983618" },
+    { name: "Kathi Simon",        rolle: "Trauzeugin von Alina", telefon: "+4915785983618" },
     { name: "Stephan Hecht",     rolle: "Trauzeuge von Gino",   telefon: "+4915734395843" },
     { name: "Lennart Sagrowske", rolle: "Trauzeuge von Gino",   telefon: "+4915734226537" }
   ]
