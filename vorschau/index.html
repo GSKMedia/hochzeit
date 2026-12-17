@@ -813,6 +813,10 @@
       if(!j.ok) throw new Error(j.error || "Das hat nicht geklappt.");
       eigen.antwort = p; merken();
       danke(p);
+      requestAnimationFrame(() => {
+        const kopf = leiste.getBoundingClientRect().bottom > 0 && getComputedStyle(leiste).transform === "none" ? leiste.offsetHeight : 0;
+        window.scrollTo({ top: $("#danke").getBoundingClientRect().top + scrollY - kopf - 16, behavior: "smooth" });
+      });
     } catch(err){
       $("#meldung").textContent = err.message && !/fetch/i.test(err.message) ? err.message : "Keine Verbindung. Bitte versucht es gleich noch einmal.";
     } finally {
