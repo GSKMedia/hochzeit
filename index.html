@@ -2,34 +2,1029 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Alina & Gino, 2. Juli 2027</title>
-<meta name="theme-color" content="#f3f3ee">
+<meta name="description" content="Wir heiraten am 2. Juli 2027 im Beverland Resort, Ostbevern. Hier findet ihr alles zum Tag und könnt uns antworten.">
+<meta name="theme-color" content="#fbf9f4">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Alina & Gino heiraten">
+<meta property="og:description" content="2. Juli 2027 im Beverland Resort, Ostbevern">
+<meta property="og:image" content="foto.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23fbf9f4'/%3E%3Ctext x='32' y='42' font-family='Didot,Georgia,serif' font-size='30' text-anchor='middle' fill='%236f7f5e'%3EA%26amp;G%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=Jost:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
 <style>
-  *{ box-sizing:border-box; }
-  html,body{ margin:0; height:100%; }
-  body{ background:#f3f3ee; color:#252420; font-family:"Jost", Arial, sans-serif; font-weight:300;
-        display:grid; place-items:center; padding:32px 24px; text-align:center; -webkit-font-smoothing:antialiased; }
-  main{ max-width:30rem; }
-  .klein{ font-size:13px; letter-spacing:.22em; text-transform:uppercase; color:#66665e; margin:0; }
-  h1{ font-family:"Cormorant Garamond", Georgia, serif; font-weight:300; font-size:clamp(52px, 14vw, 96px); line-height:1; margin:22px 0 0; }
-  h1 span{ color:#9b4f35; font-style:italic; font-size:.8em; margin:0 .12em; }
-  .datum{ font-size:17px; letter-spacing:.08em; margin:20px 0 0; }
-  .linie{ width:48px; height:1px; background:#9b4f35; margin:36px auto; border:0; }
-  p.text{ font-size:17px; line-height:1.65; color:#46453f; margin:0; text-wrap:pretty; }
+  /* Bedienung (web-design-guidelines) */
+  html{ -webkit-tap-highlight-color:rgba(111,127,94,.12); }
+  a, button, label, input, select, textarea, summary{ touch-action:manipulation; }
+  h1, h2, h3{ text-wrap:balance; }
+  p, li{ text-wrap:pretty; }
+  dialog{ overscroll-behavior:contain; }
+  :root{
+    --papier:#fbf9f4; --karte:#fffefb; --tinte:#2a2b25; --grau:#5b5a51; --hell:#6a685d;
+    --gold:#6f7f5e; --gold-hell:#b9c3ac; --gold-tief:#55644a;
+    --gruen:#3a4530; --gruen-2:#46523b; --creme-auf-gruen:#f1efe6;
+    --linie:rgba(42,43,37,.14); --linie-stark:rgba(42,43,37,.28);
+    --serif:"Bodoni Moda", Didot, "Bodoni 72", Georgia, serif;
+    --sans:"Jost", "Helvetica Neue", Arial, sans-serif;
+    --rand:clamp(20px, 5vw, 72px);
+    --breite:1180px;
+    --weich:cubic-bezier(.22,.61,.36,1);
+    color-scheme:light;
+  }
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; scroll-padding-top:84px; -webkit-text-size-adjust:100%; }
+  body{
+    margin:0; background:var(--papier); color:var(--tinte);
+    font-family:var(--sans); font-weight:300; font-size:17px; line-height:1.7;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  }
+  /* feine Papierstruktur */
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55  0 0 0 0 .48  0 0 0 0 .38  0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  main, header, footer{ position:relative; z-index:1; }
+  img{ display:block; max-width:100%; }
+  a{ color:inherit; }
+  ::selection{ background:var(--gold-hell); color:var(--tinte); }
+  .wrap{ width:100%; max-width:var(--breite); margin:0 auto; padding:0 var(--rand); }
+
+  /* Typografie */
+  .label{ font-family:var(--serif); font-style:italic; font-weight:400; font-size:21px; line-height:1.3; letter-spacing:0; color:var(--gold-tief); }
+  h1,h2,h3{ font-family:var(--serif); font-weight:300; margin:0; line-height:1.05; letter-spacing:-.005em; }
+  h2{ font-size:clamp(40px, 6vw, 72px); }
+  h2 em, h1 em{ font-style:italic; color:var(--gold-tief); font-weight:300; }
+  .lead{ font-family:var(--serif); font-size:clamp(20px, 2.2vw, 25px); line-height:1.5; font-weight:400; color:#3a3b33; }
+  p{ margin:0 0 1em; }
+  .kopf{ text-align:center; margin-bottom:clamp(40px, 6vw, 72px); }
+  .kopf .label{ display:block; margin-bottom:18px; }
+  .kopf .unterzeile{ display:block; margin:18px 0 0; font-family:var(--serif); font-style:italic; font-size:22px; color:var(--grau); }
+  .zier{ display:flex; align-items:center; justify-content:center; gap:14px; color:var(--gold); margin:22px auto 0; }
+  .zier::before,.zier::after{ content:""; height:1px; width:56px; background:currentColor; opacity:.6; }
+  .zier i{ width:5px; height:5px; border:1px solid currentColor; transform:rotate(45deg); }
+
+  section{ padding:clamp(88px, 12vw, 150px) 0; }
+
+  /* Knöpfe */
+  .knopf{
+    --b:var(--tinte); display:inline-flex; align-items:center; justify-content:center; gap:10px;
+    min-height:50px; padding:0 30px; border:1px solid var(--b); background:var(--b); color:var(--karte);
+    font-family:var(--sans); font-size:12px; font-weight:400; letter-spacing:.24em; text-transform:uppercase;
+    text-decoration:none; cursor:pointer; border-radius:0;
+    transition:background .35s var(--weich), color .35s var(--weich), transform .2s var(--weich), border-color .35s;
+  }
+  .knopf:hover{ background:transparent; color:var(--b); }
+  .knopf:active{ transform:translateY(1px) scale(.99); }
+  .knopf.leer{ background:transparent; color:var(--tinte); border-color:var(--linie-stark); }
+  .knopf.leer:hover{ border-color:var(--tinte); background:var(--tinte); color:var(--karte); }
+  .knopf.gold{ --b:var(--gold); color:#fff; }
+  .knopf.gold:hover{ color:var(--gold); }
+  .knopf:focus-visible, input:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+  .linkzeile{ text-decoration:none; background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat; transition:background-size .4s var(--weich); padding-bottom:2px; }
+  .linkzeile:hover{ background-size:100% 1px; }
+
+  /* Kopfleiste */
+  .leiste{
+    position:fixed; top:0; left:0; right:0; z-index:20; height:64px;
+    display:flex; align-items:center; justify-content:space-between; padding:0 var(--rand);
+    background:rgba(251,249,244,.86); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--linie); transform:translateY(-100%); transition:transform .5s var(--weich);
+  }
+  .leiste.an{ transform:none; }
+  .monogramm{ font-family:var(--serif); font-size:24px; letter-spacing:.04em; text-decoration:none; }
+  .monogramm em{ color:var(--gold); font-style:italic; padding:0 2px; }
+  .leiste nav{ display:flex; gap:30px; align-items:center; }
+  .leiste nav a:not(.knopf){ font-size:12px; letter-spacing:.24em; text-transform:uppercase; text-decoration:none; color:var(--grau); }
+  .leiste nav a:not(.knopf):hover{ color:var(--tinte); }
+  .leiste .knopf{ min-height:38px; padding:0 16px; font-size:11.5px; }
+  .leiste .knopf.leer{ border-color:var(--gold-hell); color:var(--grau); background:transparent; }
+  .leiste .knopf.leer:hover{ border-color:var(--gold); color:var(--tinte); }
+  .burger{ display:none; width:44px; height:44px; margin-right:-10px; border:0; background:none; cursor:pointer; padding:0; flex-direction:column; align-items:center; justify-content:center; gap:5px; }
+  .burger i{ display:block; width:24px; height:2px; border-radius:2px; background:var(--tinte); transition:transform .3s var(--weich), opacity .2s; }
+  .burger[aria-expanded="true"] i:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+  .burger[aria-expanded="true"] i:nth-child(2){ opacity:0; }
+  .burger[aria-expanded="true"] i:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+  .hmenue{ position:absolute; top:64px; left:0; right:0; background:rgba(251,249,244,.98); border-bottom:1px solid var(--linie); padding:8px var(--rand) 22px; box-shadow:0 24px 40px -28px rgba(42,43,37,.35); }
+  .hmenue a{ display:block; padding:14px 0; border-bottom:1px solid var(--linie); font-family:var(--serif); font-size:26px; line-height:1.2; text-decoration:none; }
+  .hmenue a:last-child{ border-bottom:0; color:var(--gold-tief); font-style:italic; }
+  @media (max-width:860px){ .leiste nav a:not(.knopf){ display:none; } .burger{ display:flex; } .leiste nav{ gap:14px; } .leiste{ transform:none; } .hero{ padding-top:84px !important; } }
+  @media (min-width:861px){ .hmenue{ display:none !important; } }
+
+  /* ---------- Hero ---------- */
+  .hero{ min-height:100vh; min-height:100svh; padding:clamp(28px,5vw,56px) 0; display:flex; align-items:center; }
+  .hero .wrap{ display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(40px,6vw,96px); align-items:center; }
+  .hero-text{ text-align:left; }
+  .hero-text .label{ display:block; margin-bottom:clamp(22px,3vw,34px); }
+  .hero h1{ font-size:clamp(64px, 9.4vw, 138px); line-height:.92; font-weight:300; }
+  .hero h1 .und{ display:block; font-style:italic; color:var(--gold); font-size:.62em; line-height:1.1; padding-left:.9em; }
+  .hero-datum{ display:flex; align-items:center; gap:clamp(14px,2vw,22px); margin:clamp(30px,4vw,46px) 0 10px; font-family:var(--serif); font-size:clamp(30px,3.4vw,44px); font-weight:300; letter-spacing:.06em; }
+  .hero-datum i{ width:5px; height:5px; border-radius:50%; background:var(--gold); }
+  .hero-ort{ font-family:var(--serif); font-size:21px; letter-spacing:0; color:var(--grau); margin:0 0 clamp(34px,4vw,48px); }
+  .hero-aktionen{ display:flex; flex-wrap:wrap; gap:12px; }
+  .bogen{ position:relative; justify-self:center; width:min(100%, 470px); aspect-ratio:4/5.4; }
+  .bogen::before{ content:""; position:absolute; inset:-14px; border:1px solid var(--gold-hell); border-radius:999px 999px 0 0; }
+  .bogen-bild{ position:absolute; inset:0; overflow:hidden; border-radius:999px 999px 0 0; background:#d7d6cd; }
+  .bogen-bild img{ width:100%; height:100%; object-fit:cover; object-position:50% 30%; transform:scale(1.04); transition:transform 1.6s var(--weich); }
+  .bogen:hover .bogen-bild img{ transform:scale(1.07); }
+  .bogen-siegel{
+    position:absolute; left:-34px; bottom:56px; width:104px; height:104px; border-radius:50%;
+    background:var(--gruen); color:var(--creme-auf-gruen); display:grid; place-items:center; text-align:center;
+    font-family:var(--serif); box-shadow:0 18px 40px -18px rgba(52,63,40,.6);
+  }
+  .bogen-siegel b{ display:block; font-weight:300; font-size:36px; line-height:1; }
+  .bogen-siegel span{ display:block; font-family:var(--sans); font-size:11px; letter-spacing:.26em; text-transform:uppercase; margin-top:6px; color:var(--gold-hell); }
+  @media (max-width:860px){
+    .hero{ padding-top:20px; }
+    .hero .wrap{ grid-template-columns:1fr; gap:40px; }
+    .bogen{ order:-1; width:min(78vw, 360px); }
+    .hero-text{ text-align:center; }
+    .hero h1 .und{ padding-left:0; }
+    .hero-datum{ justify-content:center; }
+    .hero-aktionen{ justify-content:center; }
+    .hero-aktionen .knopf{ flex:1 1 100%; }
+    .bogen-siegel{ left:-18px; bottom:28px; width:86px; height:86px; }
+    .bogen-siegel b{ font-size:30px; }
+  }
+  /* Einstieg */
+  .hero{ position:relative; }
+  .scroll-zeichen{ position:absolute; left:calc(50% - 15px); bottom:22px; display:block; width:30px; height:58px; }
+  .scroll-zeichen::before{ content:""; position:absolute; left:50%; top:0; bottom:0; width:1px; background:var(--gold-hell); }
+  .scroll-zeichen i{ position:absolute; left:50%; top:0; width:5px; height:5px; margin-left:-2px; border-radius:50%; background:var(--gold); animation:zeichenLauf 2.6s var(--weich) infinite; }
+  @keyframes zeichenLauf{ 0%{ transform:translateY(0); opacity:0; } 20%{ opacity:1; } 80%{ opacity:1; } 100%{ transform:translateY(53px); opacity:0; } }
+  .geladen .bogen::before{ animation:bogenLinie 2.2s var(--weich) .3s both; }
+  @keyframes bogenLinie{ from{ opacity:0; transform:scale(.96); } }
+  .geladen .bogen-siegel{ animation:siegelEin 1.2s var(--weich) 1.1s both; }
+  @keyframes siegelEin{ from{ opacity:0; transform:scale(.7) rotate(-12deg); } }
+  .auftauchen main > section:not(.hero) .wrap > *{ opacity:0; transform:translateY(22px); transition:opacity 1s var(--weich), transform 1s var(--weich); }
+  .auftauchen main > section:not(.hero) .wrap > .da{ opacity:1; transform:none; }
+  @media (max-width:860px){
+    .hero{ min-height:0; padding-bottom:28px !important; padding-top:80px !important; }
+    .hero .wrap{ gap:22px; }
+    .bogen{ width:min(66vw, 300px, calc((100svh - 430px) / 1.35)); min-width:200px; }
+    .bogen::before{ inset:-10px; }
+    .hero-text .label{ margin-bottom:10px; }
+    .hero h1{ font-size:clamp(54px, 15vw, 72px); }
+    .hero-datum{ margin:16px 0 4px; font-size:28px; }
+    .hero-ort{ font-size:18px; margin-bottom:0; }
+    .scroll-zeichen{ position:relative; left:auto; bottom:auto; margin:14px auto 22px; height:44px; }
+    .scroll-zeichen i{ animation-name:zeichenLaufK; }
+    @keyframes zeichenLaufK{ 0%{ transform:translateY(0); opacity:0; } 20%{ opacity:1; } 80%{ opacity:1; } 100%{ transform:translateY(39px); opacity:0; } }
+  }
+  [data-ein]{ opacity:0; transform:translateY(18px); }
+  .geladen [data-ein]{ opacity:1; transform:none; transition:opacity 1.2s var(--weich), transform 1.2s var(--weich); transition-delay:calc(var(--d,0) * 120ms + 100ms); }
+  .geladen .bogen-bild img{ animation:bildEin 2.4s var(--weich) both; }
+  @keyframes bildEin{ from{ transform:scale(1.14); filter:blur(6px) brightness(1.1); } }
+
+  /* ---------- Einladung ---------- */
+  .einladung{ text-align:center; }
+  .einladung .wrap{ max-width:820px; }
+  .siegel-gross{ width:112px; height:112px; margin:0 auto 40px; border:1px solid var(--gold-hell); border-radius:50%; display:grid; place-items:center; position:relative; }
+  .siegel-gross::after{ content:""; position:absolute; inset:6px; border:1px solid var(--linie); border-radius:50%; }
+  .siegel-gross span{ font-family:var(--serif); font-size:38px; font-weight:300; }
+  .siegel-gross em{ color:var(--gold); font-style:italic; }
+  .einladung h2{ margin-bottom:34px; }
+  .einladung .lead{ max-width:640px; margin:0 auto 1.1em; }
+  .countdown{ display:flex; justify-content:center; gap:clamp(18px,5vw,64px); margin-top:clamp(48px,6vw,72px); padding-top:clamp(36px,5vw,52px); border-top:1px solid var(--linie); }
+  .countdown div{ min-width:70px; }
+  .countdown b{ display:block; font-family:var(--serif); font-weight:300; font-size:clamp(46px,6vw,76px); line-height:1; font-variant-numeric:lining-nums tabular-nums; }
+  /* Standesamt-Bilder */
+  .standesamt{ display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(10px,1.6vw,22px); max-width:1040px; margin:clamp(44px,6vw,80px) auto clamp(10px,2vw,24px); }
+  .standesamt figure{ margin:0; aspect-ratio:4/5; overflow:hidden; background:#d7d6cd; }
+  .standesamt img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform 1.2s var(--weich); }
+  .standesamt figure:hover img{ transform:scale(1.03); }
+  .standesamt figure:nth-child(2){ transform:translateY(clamp(14px,3vw,40px)); }
+  @media (max-width:640px){
+    .standesamt{ grid-template-columns:1fr 1fr; }
+    .standesamt figure:first-child{ grid-column:1/-1; aspect-ratio:4/3; }
+    .standesamt figure:nth-child(2){ transform:none; }
+  }
+  .countdown span{ display:block; margin-top:10px; font-size:14px; letter-spacing:.04em; color:var(--hell); }
+
+  /* ---------- Ablauf ---------- */
+  .ablauf{ background:var(--karte); border-top:1px solid var(--linie); border-bottom:1px solid var(--linie); }
+  .zeitleiste{ list-style:none; margin:0 auto; padding:0; max-width:860px; }
+  .zeitleiste li{ display:grid; grid-template-columns:minmax(120px,190px) 1fr; gap:clamp(24px,5vw,64px); padding:clamp(26px,3.4vw,38px) 0; border-top:1px solid var(--linie); align-items:baseline; transition:padding-left .4s var(--weich); }
+  .zeitleiste li:last-child{ border-bottom:1px solid var(--linie); }
+  .zeitleiste li:hover{ padding-left:8px; }
+  .zeitleiste .zeit{ font-family:var(--serif); font-size:clamp(38px,4.6vw,56px); font-weight:300; line-height:1; text-align:right; font-variant-numeric:lining-nums; }
+  .zeitleiste .zeit small{ font-size:.42em; letter-spacing:.06em; color:var(--hell); margin-left:4px; }
+  .zeitleiste h3{ font-size:clamp(26px,2.8vw,34px); font-weight:400; margin-bottom:8px; }
+  .zeitleiste p{ margin:0; color:var(--grau); max-width:46ch; }
+  .zeitleiste li.offen .zeit{ font-style:italic; color:var(--gold); font-size:clamp(28px,3.2vw,38px); }
+  .zeitleiste li.offen h3{ color:#5b5a51; }
+  .folgt{ display:inline-block; margin-left:12px; vertical-align:middle; font-family:var(--sans); font-size:11.5px; letter-spacing:.24em; text-transform:uppercase; color:var(--gold-tief); border:1px solid var(--gold-hell); padding:3px 9px 1px; }
+  @media (max-width:600px){
+    .zeitleiste li{ grid-template-columns:1fr; gap:10px; text-align:center; }
+    .zeitleiste .zeit{ text-align:center; }
+    .zeitleiste p{ margin:0 auto; }
+    .folgt{ display:table; margin:10px auto 0; }
+  }
+
+  .dresscode{ max-width:860px; margin:clamp(56px,7vw,88px) auto 0; display:grid; grid-template-columns:minmax(120px,190px) 1fr; gap:clamp(24px,5vw,64px); align-items:center; padding:clamp(28px,4vw,40px) clamp(24px,4vw,44px); background:var(--papier); border:1px solid var(--linie); position:relative; }
+  .dresscode::before{ content:""; position:absolute; inset:6px; border:1px solid var(--linie); pointer-events:none; }
+  .dresscode .label{ text-align:right; }
+  .dresscode h3{ font-size:clamp(32px,3.6vw,44px); font-weight:300; font-style:italic; color:var(--gold-tief); margin-bottom:8px; }
+  .dresscode p{ margin:0; color:var(--grau); max-width:52ch; }
+  @media (max-width:600px){ .dresscode{ grid-template-columns:1fr; gap:10px; text-align:center; } .dresscode .label{ text-align:center; } .dresscode p{ margin:0 auto; } }
+
+  /* ---------- Ort ---------- */
+  .ortsbild{ position:relative; margin:0 0 clamp(56px,7vw,96px); aspect-ratio:21/8; overflow:hidden; background:#d7d6cd; }
+  .ortsbild img{ width:100%; height:100%; object-fit:cover; transition:transform 1.4s var(--weich); }
+  .ortsbild:hover img{ transform:scale(1.025); }
+  .ortsbild::after{ content:""; position:absolute; inset:12px; border:1px solid rgba(255,255,255,.55); pointer-events:none; }
+  @media (max-width:700px){ .ortsbild{ aspect-ratio:4/3; } }
+  .ort .raster{ display:grid; grid-template-columns:1.1fr .9fr; gap:clamp(40px,7vw,110px); align-items:start; }
+  .ort h2{ margin:14px 0 30px; }
+  .ort-name{ font-family:var(--serif); font-size:clamp(34px,4vw,50px); font-weight:400; line-height:1.1; margin:0 0 8px; }
+  .ort-adresse{ font-size:16px; line-height:1.6; color:var(--grau); margin-bottom:34px; }
+  .ort .aktionen{ display:flex; flex-wrap:wrap; gap:12px; }
+  .ort-text{ color:var(--grau); max-width:48ch; margin-bottom:34px; }
+  .karte-uebernacht{ background:var(--karte); border:1px solid var(--linie); padding:clamp(30px,4vw,50px); position:relative; }
+  .karte-uebernacht::before{ content:""; position:absolute; inset:8px; border:1px solid var(--linie); pointer-events:none; }
+  .karte-uebernacht h3{ font-size:clamp(30px,3vw,40px); margin:12px 0 22px; }
+  .fakten{ list-style:none; padding:0; margin:0 0 26px; }
+  .fakten li{ display:flex; justify-content:space-between; gap:20px; padding:14px 0; border-bottom:1px solid var(--linie); font-size:15px; }
+  .fakten li span:first-child{ color:var(--grau); }
+  .fakten li b{ font-weight:400; text-align:right; }
+  .karte-uebernacht p{ color:var(--grau); font-size:15px; margin:0; }
+  @media (max-width:860px){ .ort .raster{ grid-template-columns:1fr; } .ort .aktionen .knopf{ flex:1 1 auto; } }
+
+  /* ---------- Geschenke ---------- */
+  .geschenk{ background:var(--gruen); color:var(--creme-auf-gruen); text-align:center; position:relative; overflow:hidden; }
+  .geschenk::before{ content:""; position:absolute; inset:clamp(12px,2vw,22px); border:1px solid rgba(216,162,138,.28); pointer-events:none; }
+  .geschenk .wrap{ max-width:820px; position:relative; }
+  .geschenk .label{ color:var(--gold-hell); }
+  .geschenk h2{ margin:20px 0 34px; color:#f2f1ea; }
+  .geschenk h2 em{ color:var(--gold-hell); }
+  .geschenk .lead{ color:rgba(241,239,230,.86); max-width:620px; margin:0 auto 1em; }
+  .umschlag{ width:64px; height:46px; margin:0 auto 34px; color:var(--gold-hell); }
+
+  /* ---------- Antwort ---------- */
+  .antwort .wrap{ max-width:880px; }
+  .formular{ background:var(--karte); border:1px solid var(--linie); padding:clamp(28px,5vw,64px); position:relative; box-shadow:0 40px 80px -60px rgba(42,43,37,.4); }
+  .formular::before{ content:""; position:absolute; inset:8px; border:1px solid var(--linie); pointer-events:none; }
+  .frist{ text-align:center; color:var(--grau); margin:-30px 0 clamp(36px,5vw,56px); }
+  .frist b{ font-weight:600; color:var(--tinte); }
+  .feld{ margin-bottom:clamp(30px,4vw,42px); position:relative; }
+  .feld > .label, .feld legend{ display:block; margin-bottom:14px; padding:0; }
+  fieldset{ border:0; margin:0; padding:0; min-width:0; }
+  .hinweis{ font-size:13.5px; color:var(--hell); margin:8px 0 0; }
+  input[type=text], input[type=tel], textarea{
+    width:100%; border:0; border-bottom:1px solid var(--linie-stark); background:transparent; border-radius:0;
+    font-family:var(--serif); font-size:22px; color:var(--tinte); padding:10px 0; transition:border-color .3s;
+  }
+  input::placeholder, textarea::placeholder{ color:#6a685d; font-style:italic; }
+  input[type=text]:focus, textarea:focus{ outline:none; border-color:var(--gold); box-shadow:0 1px 0 0 var(--gold); }
+  textarea{ resize:vertical; min-height:96px; line-height:1.4; }
+
+  .namen{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; border-bottom:1px solid var(--linie-stark); padding:6px 0; transition:border-color .3s; cursor:text; }
+  .namen:focus-within{ border-color:var(--gold); }
+  .namen input{ flex:1 1 180px; border:0 !important; padding:6px 0 !important; }
+  .chip{ display:inline-flex; align-items:center; gap:8px; background:var(--papier); border:1px solid var(--linie); padding:4px 6px 4px 14px; font-family:var(--serif); font-size:19px; animation:chipEin .35s var(--weich); }
+  .chip button{ width:28px; height:28px; border:0; background:none; cursor:pointer; color:var(--hell); font-size:18px; line-height:1; border-radius:50%; transition:background .2s, color .2s; }
+  .chip button:hover{ background:var(--tinte); color:#fff; }
+  @keyframes chipEin{ from{ opacity:0; transform:scale(.92); } }
+
+  .wahl{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .wahl label{ position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:4px; min-height:96px; padding:18px; border:1px solid var(--linie-stark); cursor:pointer; transition:border-color .3s, background .3s, transform .2s; }
+  .wahl label:hover{ border-color:var(--tinte); transform:translateY(-2px); }
+  .wahl input{ position:absolute; opacity:0; pointer-events:none; }
+  .wahl strong{ font-family:var(--serif); font-weight:400; font-size:25px; line-height:1.1; }
+  .wahl small{ font-size:12.5px; color:var(--grau); }
+  .wahl label:has(input:checked){ border-color:var(--tinte); background:var(--tinte); color:var(--karte); }
+  .wahl label:has(input:checked) small{ color:rgba(252,252,249,.7); }
+  .wahl label:has(input:focus-visible){ outline:2px solid var(--gold); outline-offset:3px; }
+
+  .personen{ display:grid; gap:0; border-top:1px solid var(--linie); }
+  .person{ display:grid; grid-template-columns:minmax(110px,160px) auto 1fr; gap:16px 22px; align-items:center; padding:18px 0; border-bottom:1px solid var(--linie); }
+  .person-name{ font-family:var(--serif); font-size:22px; }
+  .menue{ display:flex; border:1px solid var(--linie-stark); }
+  .menue label{ position:relative; cursor:pointer; }
+  .menue input{ position:absolute; opacity:0; pointer-events:none; }
+  .menue span{ display:block; padding:10px 13px 8px; min-height:42px; font-size:14px; letter-spacing:.02em; color:var(--grau); transition:background .25s, color .25s; white-space:nowrap; }
+  .menue label + label span{ border-left:1px solid var(--linie); }
+  .menue label:hover span{ color:var(--tinte); background:var(--papier); }
+  .menue input:checked + span{ background:var(--tinte); color:var(--karte); }
+  .menue input:focus-visible + span{ outline:2px solid var(--gold); outline-offset:2px; }
+  .person input[type=text]{ font-size:18px; padding:8px 0; }
+  .leer-hinweis{ font-family:var(--serif); font-style:italic; color:var(--hell); font-size:19px; padding:16px 0; }
+  @media (max-width:760px){
+    .person{ grid-template-columns:1fr; gap:10px; }
+    .menue{ width:100%; display:grid; grid-auto-flow:column; grid-auto-columns:1fr; }
+    .menue span{ text-align:center; padding:13px 4px 11px; letter-spacing:.08em; }
+    .wahl strong{ font-size:22px; }
+    .wahl label{ min-height:84px; padding:14px 10px; }
+  }
+
+  .zimmer-liste{ margin-top:20px; padding:8px 22px 18px; background:var(--papier); border:1px solid var(--linie); }
+  .zimmer-frage{ margin:6px 0 2px; }
+  .zimmer-zeile{ display:flex; align-items:center; gap:16px; padding:12px 0; border-bottom:1px solid var(--linie); }
+  .z-art{ flex:1; min-width:0; }
+  .z-art span{ display:block; font-family:var(--serif); font-size:21px; line-height:1.25; }
+  .z-art small{ display:block; font-size:14px; color:var(--hell); }
+  .zaehler{ display:flex; align-items:center; border:1px solid var(--linie); background:var(--karte); }
+  .zaehler button{ width:44px; height:44px; border:0; background:none; cursor:pointer; font-size:20px; color:var(--tinte); transition:background-color .2s, color .2s; }
+  .zaehler button:hover:not(:disabled){ background:var(--papier); }
+  .zaehler button:disabled{ color:var(--linie); cursor:default; }
+  .zaehler output{ width:34px; text-align:center; font-family:var(--serif); font-size:22px; font-variant-numeric:lining-nums tabular-nums; }
+  .zimmer-zeile.hat .z-art span{ color:var(--gold-tief); }
+  @media (max-width:520px){
+    .formular{ padding-left:18px !important; padding-right:18px !important; }
+    #zimmer-liste{ padding-left:14px; padding-right:14px; }
+    .zimmer-zeile{ gap:10px; }
+    .z-art span{ font-size:18px; white-space:nowrap; }
+    .z-art small{ font-size:13px; }
+    .zaehler button{ width:40px; }
+    .zaehler output{ width:28px; }
+  }
+  .zimmer-summe{ margin:14px 0 0; font-family:var(--serif); font-size:20px; }
+  .zimmer-summe:empty{ display:none; }
+  .sparfuchs{ display:flex; gap:14px; align-items:flex-start; margin-top:18px; padding:16px 18px; border:1px dashed var(--gold-hell); background:var(--karte); cursor:pointer; font-size:15px; line-height:1.55; color:var(--grau); }
+  .sparfuchs.oben{ margin:0; }
+  .fuchs-box{ margin:0 0 16px; }
+  .fuchs-art{ border:1px dashed var(--gold-hell); border-top:0; background:var(--karte); padding:2px 18px 14px 52px; }
+  .fuchs-art .hinweis{ margin:0 0 8px; }
+  .fuchs-art label{ display:flex; gap:12px; align-items:flex-start; padding:10px 0; border-top:1px solid var(--linie); cursor:pointer; font-size:14.5px; line-height:1.5; color:var(--grau); }
+  .fuchs-art input{ width:18px; height:18px; margin:3px 0 0; flex:none; accent-color:var(--gold); }
+  .fuchs-art strong{ display:block; font-family:var(--serif); font-weight:400; font-size:19px; color:var(--tinte); }
+  @media (max-width:520px){ .fuchs-art{ padding-left:18px; } }
+  .sparfuchs.fruehstueck{ border-style:solid; border-color:var(--linie); margin-top:10px; }
+  .sparfuchs strong span{ font:inherit; }
+  .sparfuchs input{ width:20px; height:20px; margin:3px 0 0; flex:none; accent-color:var(--gold); }
+  .sparfuchs strong{ display:block; font-family:var(--serif); font-weight:400; font-size:21px; color:var(--tinte); margin-bottom:2px; }
+  .preise{ width:100%; border-collapse:collapse; margin:18px 0 10px; font-size:15px; }
+  .preise th{ text-align:left; font-weight:400; font-size:13px; color:var(--hell); padding:0 0 6px; border-bottom:1px solid var(--linie); }
+  .preise td{ padding:7px 0; border-bottom:1px solid var(--linie); font-variant-numeric:lining-nums tabular-nums; }
+  .preise th:not(:first-child), .preise td:not(:first-child){ text-align:right; }
+
+  /* ---------- Fotos ---------- */
+  .fotos-band{ background:var(--karte); border-top:1px solid var(--linie); text-align:center; }
+  .fotos-band .wrap{ max-width:760px; }
+  .fotos-band .kamera-icon{ width:58px; height:58px; margin:0 auto 28px; color:var(--gold); }
+  .fotos-band h2{ margin:16px 0 26px; }
+  .fotos-band .lead{ margin:0 auto 34px; max-width:600px; }
+  .spaet{ margin-top:14px; padding:12px 16px; border-left:2px solid var(--gold); background:rgba(111,127,94,.08); font-size:14.5px; color:#44513a; }
+
+  .absenden{ display:flex; flex-direction:column; align-items:center; gap:14px; margin-top:12px; }
+  .absenden .knopf{ width:100%; max-width:380px; min-height:58px; }
+  .meldung{ min-height:1.4em; text-align:center; font-size:14.5px; color:#9a3d2b; }
+  .demo{ font-size:12.5px; color:var(--hell); text-align:center; }
+  .fehler-feld{ color:#9a3d2b; font-size:13.5px; margin-top:8px; }
+
+  .danke{ text-align:center; padding:clamp(10px,3vw,30px) 0; }
+  .danke .siegel-gross{ margin-bottom:30px; }
+  .danke-knoepfe{ display:flex; flex-wrap:wrap; gap:12px; justify-content:center; }
+  @media (max-width:520px){ .danke-knoepfe .knopf{ flex:1 1 100%; } }
+  .danke h3{ font-size:clamp(40px,5vw,58px); margin-bottom:18px; }
+  .danke h3 em{ color:var(--gold); font-style:italic; }
+  .zusammenfassung{ list-style:none; padding:0; margin:28px auto 34px; max-width:520px; text-align:left; }
+  .zusammenfassung li{ display:flex; justify-content:space-between; gap:20px; padding:13px 0; border-bottom:1px solid var(--linie); font-size:15px; }
+  .zusammenfassung li span:first-child{ color:var(--grau); white-space:nowrap; }
+  .zusammenfassung li b{ font-weight:400; text-align:right; }
+  .zusammenfassung li.isst{ display:grid; grid-template-columns:1fr auto 1fr; align-items:baseline; }
+  .zusammenfassung li.isst i{ font-family:var(--serif); font-style:italic; font-size:17px; color:var(--gold-tief); }
+  [hidden]{ display:none !important; }
+  /* gleicher Schwarz-Weiß-Ton wie auf der Einladungskarte */
+  .bogen-bild img, .standesamt img{ filter:grayscale(1) sepia(.14) contrast(1.04) brightness(1.02); }
+
+  /* ---------- Trauzeugen ---------- */
+  .trauzeugen .raster{ display:grid; grid-template-columns:repeat(3, 1fr); gap:clamp(16px,2.4vw,28px); max-width:1120px; margin:0 auto; }
+  .tz .nummer{ display:block; margin-top:10px; font-size:15px; color:var(--grau); font-variant-numeric:lining-nums tabular-nums; letter-spacing:.02em; }
+  .tz{ background:var(--karte); border:1px solid var(--linie); padding:clamp(30px,4vw,48px); text-align:center; transition:transform .35s var(--weich), box-shadow .35s var(--weich); }
+  .tz:hover{ transform:translateY(-2px); box-shadow:0 30px 60px -44px rgba(42,43,37,.5); }
+  .tz .initial{ width:72px; height:72px; margin:0 auto 22px; border-radius:50%; border:1px solid var(--gold-hell); display:grid; place-items:center; font-family:var(--serif); font-size:30px; color:var(--gold); font-style:italic; }
+  .tz h3{ font-size:clamp(30px,3vw,38px); font-weight:400; margin-bottom:6px; }
+  .tz .label{ color:var(--grau); }
+  .tz .aktionen{ display:flex; gap:10px; justify-content:center; margin-top:26px; flex-wrap:wrap; }
+  .tz .aktionen .knopf{ flex:1 1 140px; min-height:48px; padding:0 18px; font-size:12px; }
+  .tz .bald{ margin:26px 0 0; font-family:var(--serif); font-style:italic; color:var(--hell); font-size:19px; }
+  .trauzeugen .unter{ text-align:center; color:var(--grau); max-width:560px; margin:-30px auto clamp(40px,5vw,60px); }
+  @media (max-width:960px){ .trauzeugen .raster{ grid-template-columns:1fr; max-width:520px; } }
+
+  /* ---------- Schluss ---------- */
+  footer{ padding:clamp(90px,12vw,150px) 0 60px; text-align:center; border-top:1px solid var(--linie); }
+  footer .gross{ font-family:var(--serif); font-weight:300; font-size:clamp(48px,7.4vw,104px); line-height:1; }
+  footer .gross em{ color:var(--gold-tief); font-style:italic; }
+  footer .klein{ margin-top:26px; font-size:15px; letter-spacing:.02em; color:var(--hell); }
+  .nach-oben{ display:inline-block; margin-top:60px; font-size:14px; letter-spacing:.02em; color:var(--grau); }
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{ animation:none !important; transition:none !important; }
+    [data-ein]{ opacity:1; transform:none; }
+    html{ scroll-behavior:auto; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <p class="klein">Wir heiraten</p>
-  <h1>Alina<span>&amp;</span>Gino</h1>
-  <p class="datum">2. Juli 2027</p>
-  <hr class="linie">
-  <p class="text">Schön, dass ihr hier seid. Unsere Hochzeitsseite ist gerade noch in Arbeit. Ablauf, Übernachtung und die Möglichkeit zu antworten findet ihr hier sehr bald.</p>
+<a class="label" href="#antwort" style="position:absolute;left:-9999px" id="skip">Zur Antwort springen</a>
+
+<header class="leiste" id="leiste" aria-label="Navigation">
+  <a href="#start" class="monogramm" aria-label="Nach oben">A<em>&</em>G</a>
+  <nav>
+    <a href="#tag">Der Tag</a>
+    <a href="#ort">Anreise</a>
+    <a href="#trauzeugen">Trauzeugen</a>
+    <a href="galerie.html">Galerie</a>
+    <a href="#antwort" class="knopf leer">Antworten</a>
+    <button type="button" class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menue"><i></i><i></i><i></i></button>
+  </nav>
+  <div class="hmenue" id="menue" hidden>
+    <a href="#tag">Der Tag</a>
+    <a href="#ort">Anreise</a>
+    <a href="#uebernachtung">Übernachtung</a>
+    <a href="#trauzeugen">Trauzeugen</a>
+    <a href="galerie.html">Galerie</a>
+    <a href="#antwort">Antworten</a>
+  </div>
+</header>
+
+<main id="start">
+  <!-- HERO -->
+  <section class="hero" aria-label="Einladung">
+    <div class="wrap">
+      <div class="hero-text">
+        <span class="label" data-ein style="--d:0">Wir heiraten</span>
+        <h1 data-ein style="--d:1"><span data-feld="braut">Alina</span><span class="und">&amp; <span data-feld="braeutigam">Gino</span></span></h1>
+        <div class="hero-datum" data-ein style="--d:2" aria-label="2. Juli 2027"><span>02</span><i></i><span>07</span><i></i><span>2027</span></div>
+        <p class="hero-ort" data-ein style="--d:3">Beverland Resort in Ostbevern</p>
+        <a href="#einladung" class="scroll-zeichen" data-ein style="--d:5" aria-label="Weiter zur Einladung"><i></i></a>
+        <div class="hero-aktionen" data-ein style="--d:4">
+          <a href="#einladung" class="knopf">Zur Einladung</a>
+          <a href="#antwort" class="knopf leer" id="hero-aktion">Jetzt antworten</a>
+        </div>
+      </div>
+      <figure class="bogen" data-ein style="--d:1;margin:0">
+        <div class="bogen-bild"><img src="foto-paar.jpg" alt="Alina und Gino küssen sich vor der Tür des Standesamts" width="720" height="970" fetchpriority="high"></div>
+        <div class="bogen-siegel" aria-hidden="true"><div><b>15:30</b><span>Trauung</span></div></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- EINLADUNG -->
+  <section class="einladung" id="einladung" aria-labelledby="h-einladung">
+    <div class="wrap">
+      <div class="siegel-gross" aria-hidden="true"><span>A<em>&</em>G</span></div>
+      <h2 id="h-einladung">Ihr seid herzlich eingeladen</h2>
+      <p class="lead">Nach dem Standesamt und einem feuchtfröhlichen Polterabend ist es so weit: Wir feiern unsere freie Trauung und möchten diesen Tag mit den Menschen verbringen, die uns am meisten bedeuten. Mit euch.</p>
+      <p class="lead">Am <span data-feld="datumText">Freitag, 2. Juli 2027</span> im Beverland Resort in Ostbevern.</p>
+      <p class="lead" style="font-size:clamp(17px,1.8vw,20px);color:var(--grau);font-style:italic">Wir feiern diesen Tag im Kreis der Erwachsenen und bitten um Verständnis, dass kleine Kinder nicht eingeladen sind.</p>
+      <div class="standesamt">
+        <figure><img src="standesamt-1.jpg" alt="Kuss im Korb der Drehleiter, Feuerwehrkameraden gratulieren" loading="lazy" width="1000" height="1333" style="object-position:50% 52%"></figure>
+        <figure><img src="standesamt-2.jpg" alt="Alina und Gino lachen vor der Backsteinfassade" loading="lazy" width="1000" height="1333" style="object-position:50% 30%"></figure>
+        <figure><img src="standesamt-3.jpg" alt="Selfie über den Dächern von Münster mit Brautstrauß" loading="lazy" width="1400" height="1050" style="object-position:58% 50%"></figure>
+      </div>
+      <div class="countdown" aria-label="Countdown bis zur Trauung">
+        <div><b id="cd-t">000</b><span>Tage</span></div>
+        <div><b id="cd-s">00</b><span>Stunden</span></div>
+        <div><b id="cd-m">00</b><span>Minuten</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABLAUF -->
+  <section class="ablauf" id="tag" aria-labelledby="h-tag">
+    <div class="wrap">
+      <div class="kopf">
+        <h2 id="h-tag">Der Tag</h2>
+        <p class="unterzeile">Freitag, 2. Juli 2027</p>
+        <div class="zier" aria-hidden="true"><i></i></div>
+      </div>
+      <ol class="zeitleiste" id="zeitleiste"></ol>
+      <div class="dresscode">
+        <span class="label">Dresscode</span>
+        <div><h3 data-feld="dresscode">Sommerlich schick</h3><p data-feld="dresscodeText"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORT -->
+  <section class="ort" id="ort" aria-labelledby="h-ort">
+    <div class="wrap">
+      <figure class="ortsbild" style="margin-left:0;margin-right:0"><img src="beverland.jpg" alt="Das Beverland Resort von oben: Backsteinhäuser, der Pool mit der Insel, Felder ringsum" loading="lazy" width="1280" height="960" style="object-position:50% 58%"></figure>
+      <div class="raster">
+      <div>
+        <h2 id="h-ort">Wo wir feiern</h2>
+        <p class="ort-name" data-feld="ortName">Beverland Resort</p>
+        <p class="ort-adresse"><span data-feld="ortStrasse">Beverlandplatz 1</span><br><span data-feld="ortPlz">48346 Ostbevern</span></p>
+        <p class="ort-text">Zwischen Münster und Osnabrück, mitten im Grünen. Parkplätze gibt es direkt am Resort. Mit der Bahn erreicht ihr den Bahnhof Ostbevern, von dort sind es nur ca. 200 m zu Fuß.</p>
+        <div class="aktionen">
+          <a class="knopf" id="route" href="#" target="_blank" rel="noopener">Route planen</a>
+          <button class="knopf leer" id="kalender" type="button">In den Kalender</button>
+        </div>
+      </div>
+      <aside class="karte-uebernacht" id="uebernachtung" aria-labelledby="h-uebernacht">
+        <h3 id="h-uebernacht">Bleibt über Nacht</h3>
+        <ul class="fakten">
+          <li><span>Zimmer beziehen</span><b>ab 15:00 Uhr</b></li>
+          <li><span>Nacht</span><b>2. auf 3. Juli 2027</b></li>
+          <li><span>Zimmer verbindlich bis</span><b data-feld="fristText">30. Dezember 2026</b></li>
+        </ul>
+        <p>Feiert ohne Heimweg: Wir reservieren die Zimmer gesammelt im Landhotel Beverland. Sagt uns bei eurer Antwort, welche Zimmer ihr braucht. Die Übernachtung bezahlt bitte jeder selbst.</p>
+        <table class="preise" aria-label="Zimmerpreise pro Nacht">
+          <thead><tr><th scope="col">Zimmer</th><th scope="col">pro Nacht</th><th scope="col">pro Person</th></tr></thead>
+          <tbody id="preis-liste"></tbody>
+        </table>
+        <p class="hinweis">Mehrbettzimmer lohnen sich: Wer teilt, zahlt pro Person deutlich weniger.</p>
+      </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- GESCHENKE -->
+  <section class="geschenk" aria-labelledby="h-geschenk">
+    <div class="wrap">
+      <svg class="umschlag" viewBox="0 0 64 46" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><rect x=".5" y=".5" width="63" height="45"/><path d="M.5 .5 32 26 63.5 .5"/><path d="M.5 45.5 24 20M63.5 45.5 40 20"/><circle cx="32" cy="26" r="4.5" fill="currentColor" stroke="none" opacity=".9"/></svg>
+      <h2 id="h-geschenk">Euer Dabeisein ist das Geschenk</h2>
+      <p class="lead">Unseren Haushalt haben wir längst beisammen. Bitte bringt deshalb keine Geschenke mit.</p>
+      <p class="lead">Wer uns trotzdem eine Freude machen möchte: Über einen Beitrag zu unserer Hochzeitskasse freuen wir uns von Herzen. Am Tag steht dafür ein Sparschwein bereit.</p>
+    </div>
+  </section>
+
+  <!-- ANTWORT -->
+  <section class="antwort" id="antwort" aria-labelledby="h-antwort">
+    <div class="wrap">
+      <div class="kopf">
+        <h2 id="h-antwort">Eure Antwort</h2>
+        <div class="zier" aria-hidden="true"><i></i></div>
+      </div>
+      <p class="frist">Braucht ihr ein Zimmer, sagt uns bitte verbindlich bis zum <b data-feld="fristText">30. Dezember 2026</b> Bescheid.<br>Alle anderen Zu- und Absagen bis zum <b data-feld="zusageFristText">1. April 2027</b>.</p>
+
+      <div class="formular">
+        <form id="form" novalidate>
+          <div class="feld">
+            <label class="label" for="namen-eingabe">Wer kommt?</label>
+            <div class="namen" id="namen">
+              <input type="text" id="namen-eingabe" autocomplete="off" spellcheck="false" placeholder="Vor- und Nachname, dann Enter …">
+            </div>
+            <p class="hinweis">Mehrere Personen? Trennt die Namen mit Komma oder drückt nach jedem Namen Enter.</p>
+            <p class="fehler-feld" id="fehler-namen" hidden></p>
+          </div>
+
+          <fieldset class="feld">
+            <legend class="label">Seid ihr dabei?</legend>
+            <div class="wahl">
+              <label><input type="radio" name="status" value="zusage"><strong>Mit Freude</strong><small>Wir sind dabei</small></label>
+              <label><input type="radio" name="status" value="absage"><strong>Leider nicht</strong><small>Wir feiern in Gedanken mit</small></label>
+            </div>
+            <p class="fehler-feld" id="fehler-status" hidden></p>
+          </fieldset>
+
+          <div id="nur-zusage" hidden>
+            <fieldset class="feld">
+              <legend class="label">Essen & Unverträglichkeiten</legend>
+              <div class="personen" id="personen"></div>
+              <p class="hinweis">Allergien, Unverträglichkeiten oder sonst etwas, das die Küche wissen sollte.</p>
+            </fieldset>
+
+            <fieldset class="feld">
+              <legend class="label">Braucht ihr ein Zimmer?</legend>
+              <p class="hinweis" style="margin:-6px 0 14px">Wir reservieren für euch, die Kosten für die Übernachtung übernehmt ihr selbst.</p>
+              <div class="fuchs-box">
+                <label class="sparfuchs oben"><input type="checkbox" id="teilen"><span><strong>Sparfuchs</strong>Wir könnten uns vorstellen, ein Mehrbettzimmer mit anderen Gästen zu teilen. Pro Person wird es so günstiger, die Gruppen stellen wir danach in Absprache mit euch zusammen.</span></label>
+                <div class="fuchs-art" id="fuchs-art" role="radiogroup" aria-label="Welche Variante passt?" hidden>
+                  <p class="hinweis">Welche Variante passt zu euch?</p>
+                  <label><input type="radio" name="fuchsart" value="nur"><span><strong>Nur im Mehrbettzimmer</strong>Wir nehmen nur dann ein Zimmer, wenn wir es uns mit anderen teilen können. Ein Zimmer müsst ihr dafür nicht auswählen.</span></label>
+                  <label><input type="radio" name="fuchsart" value="wechsel"><span><strong>Zimmer fest, Wechsel möglich</strong>Wir buchen unser Zimmer unten fest, würden aber in ein Mehrbettzimmer wechseln, wenn sich eine Gruppe findet.</span></label>
+                </div>
+              </div>
+              <div class="wahl">
+                <label><input type="radio" name="zimmer" value="ja"><strong>Ja, gerne</strong><small>Nacht vom 2. auf 3. Juli</small></label>
+                <label><input type="radio" name="zimmer" value="nein"><strong>Nein, danke</strong><small>Wir fahren nach Hause</small></label>
+              </div>
+              <div class="zimmer-liste" id="zimmer-liste" hidden>
+                <p class="hinweis zimmer-frage">Welche Zimmer braucht ihr? Bis zu 4 Zimmer.</p>
+                <div id="zimmer-zeilen"></div>
+                <p class="zimmer-summe" id="zimmer-summe" aria-live="polite"></p>
+                <label class="sparfuchs fruehstueck"><input type="checkbox" id="fruehstueck"><span><strong>Frühstück am Morgen</strong>Wir möchten am 3. Juli im Hotel frühstücken, ca. <span data-feld="fruehstueckPreis">11</span> € pro Person, zahlt ihr direkt vor Ort.</span></label>
+              </div>
+              <p class="spaet" id="spaet-hinweis" hidden>Die Frist für Zimmer ist vorbei. Wir fragen gern beim Hotel nach, können euch aber kein Zimmer mehr garantieren.</p>
+              <p class="fehler-feld" id="fehler-zimmer" hidden></p>
+            </fieldset>
+
+            <div class="feld">
+              <label class="label" for="song">Dieser Song bringt mich auf die Tanzfläche <span style="color:var(--hell)">(freiwillig)</span></label>
+              <input type="text" id="song" maxlength="120" autocomplete="off" placeholder="Titel und Interpret …">
+            </div>
+          </div>
+
+          <div class="feld">
+            <label class="label" for="nachricht">Nachricht an uns <span style="color:var(--hell)">(freiwillig)</span></label>
+            <textarea id="nachricht" rows="3" maxlength="600" placeholder="Grüße, Fragen, Wünsche …"></textarea>
+          </div>
+
+          <div class="absenden">
+            <button class="knopf" type="submit" id="senden">Antwort senden</button>
+            <p class="meldung" id="meldung" role="alert"></p>
+            <p class="demo" id="demo" hidden>Vorschau-Modus: noch keine Google-Tabelle verbunden, Antworten bleiben in diesem Browser.</p>
+          </div>
+        </form>
+
+        <div class="danke" id="danke" hidden aria-live="polite">
+          <div class="siegel-gross" aria-hidden="true"><span>A<em>&</em>G</span></div>
+          <h3 id="danke-titel">Danke, ihr Lieben</h3>
+          <p class="lead" id="danke-text"></p>
+          <ul class="zusammenfassung" id="zusammenfassung"></ul>
+          <div class="danke-knoepfe">
+            <button class="knopf" type="button" id="bild">Als Bild speichern</button>
+            <button class="knopf leer" type="button" id="aendern">Antwort ändern</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRAUZEUGEN -->
+  <section class="trauzeugen" id="trauzeugen" aria-labelledby="h-tz">
+    <div class="wrap">
+      <div class="kopf">
+        <h2 id="h-tz">Unsere Trauzeugen</h2>
+        <div class="zier" aria-hidden="true"><i></i></div>
+      </div>
+      <p class="unter">Ihr plant eine Rede, ein Spiel oder eine Überraschung? Oder habt eine Frage, die ihr nicht uns stellen wollt? Dann meldet euch bei unseren dreien.</p>
+      <div class="raster" id="tz-liste"></div>
+    </div>
+  </section>
+
+  <!-- FOTOS -->
+  <section class="fotos-band" id="fotos" aria-labelledby="h-fotos">
+    <div class="wrap">
+      <svg class="kamera-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="13" width="40" height="27" rx="2"/><path d="M15 13l3-6h12l3 6"/><circle cx="24" cy="26.5" r="8"/><circle cx="24" cy="26.5" r="4"/><rect x="36" y="17" width="4" height="3"/></svg>
+      <h2 id="h-fotos">Eure Fotos</h2>
+      <p class="lead">Am Hochzeitstag stehen QR-Codes auf den Tischen. Damit wird euer Handy zur Einwegkamera, mit <span data-feld="fotos">10</span> Bildern pro Handy. Nach der Feier entwickeln wir den Film und zeigen alle Bilder hier.</p>
+      <a class="knopf leer" href="galerie.html">Zur Galerie</a>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <p class="gross">Wir freuen uns<br>auf euch</p>
+    <p class="klein">Alina & Gino, 2. Juli 2027 in Ostbevern</p>
+    <a href="#start" class="nach-oben linkzeile">Nach oben</a>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script>
+(function(){
+  const C = window.HOCHZEIT, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const DEMO = !C.SCRIPT_URL, SPEICHER = "hochzeit-ag-2027";
+  const NACH_FRIST = Date.now() > new Date(C.frist).getTime();
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+
+  // Felder aus config.js
+  const felder = { braut:C.braut, braeutigam:C.braeutigam, datumText:C.datumText, fristText:C.fristText, zusageFristText:C.zusageFristText, ortName:C.ort.name, ortStrasse:C.ort.strasse, ortPlz:C.ort.plz,
+    dresscode:C.dresscode, dresscodeText:C.dresscodeText, fotos:C.kamera && String(C.kamera.fotos), fruehstueckPreis:C.fruehstueckPreis && String(C.fruehstueckPreis) };
+  $$("[data-feld]").forEach(el => { const v = felder[el.dataset.feld]; if(v) el.textContent = v; });
+  $("#route").href = C.ort.karte;
+
+  const los = () => document.documentElement.classList.add("geladen");
+  requestAnimationFrame(los); setTimeout(los, 120);
+
+  // Kopfleiste nach dem Hero
+  const leiste = $("#leiste");
+  const burger = $("#burger"), menue = $("#menue");
+  // sanftes Einblenden der Abschnitte beim Scrollen
+  if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion:reduce)").matches){
+    const teile = document.querySelectorAll("main > section:not(.hero) .wrap > *");
+    document.documentElement.classList.add("auftauchen");
+    const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("da"); io.unobserve(e.target); } }), { rootMargin:"0px 0px -8% 0px" });
+    teile.forEach(el => io.observe(el));
+  }
+  function menueZu(){ menue.hidden = true; burger.setAttribute("aria-expanded", "false"); burger.setAttribute("aria-label", "Menü öffnen"); }
+  burger.addEventListener("click", () => { const auf = menue.hidden; menue.hidden = !auf; burger.setAttribute("aria-expanded", String(auf)); burger.setAttribute("aria-label", auf ? "Menü schließen" : "Menü öffnen"); });
+  menue.addEventListener("click", e => { if(e.target.closest("a")) menueZu(); });
+  document.addEventListener("keydown", e => { if(e.key === "Escape" && !menue.hidden){ menueZu(); burger.focus(); } });
+  document.addEventListener("click", e => { if(!menue.hidden && !e.target.closest("#leiste")) menueZu(); });
+  new IntersectionObserver(([e]) => { leiste.classList.toggle("an", !e.isIntersecting); }, { threshold:0.05 }).observe($(".hero"));
+
+  // Countdown
+  const ziel = new Date(C.datumISO).getTime();
+  function zaehlen(){
+    const d = Math.max(0, ziel - Date.now());
+    $("#cd-t").textContent = Math.floor(d / 864e5);
+    $("#cd-s").textContent = String(Math.floor(d / 36e5) % 24).padStart(2, "0");
+    $("#cd-m").textContent = String(Math.floor(d / 6e4) % 60).padStart(2, "0");
+  }
+  zaehlen(); setInterval(zaehlen, 30000);
+
+  // Ablauf
+  $("#zeitleiste").innerHTML = C.ablauf.map(a => {
+    const uhr = /^\d/.test(a.zeit);
+    return `<li class="${a.offen ? "offen" : ""}"><div class="zeit">${esc(a.zeit)}${uhr ? "<small>Uhr</small>" : ""}</div>
+      <div><h3>${esc(a.titel)}</h3><p>${esc(a.text)}</p></div></li>`;
+  }).join("");
+
+  // Trauzeugen
+  $("#tz-liste").innerHTML = C.trauzeugen.map(t => {
+    const nr = String(t.telefon || "").replace(/[^\d+]/g, "");
+    const wa = nr.replace(/^\+/, "").replace(/^0/, "49");
+    return `<article class="tz"><div class="initial" aria-hidden="true">${esc((t.name || "?").trim()[0])}</div>
+      <h3>${esc(t.name)}</h3><span class="label">${esc(t.rolle)}</span>
+      ${nr ? `<span class="nummer">${esc(nr.replace(/^\+49(\d{3})(\d+)$/, "0$1 $2"))}</span>` : ""}
+      ${nr ? `<div class="aktionen"><a class="knopf" href="tel:${esc(nr)}">Anrufen</a><a class="knopf leer" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a></div>`
+           : `<p class="bald">Kontakt folgt in Kürze</p>`}</article>`;
+  }).join("");
+
+  // Kalender (.ics)
+  $("#kalender").addEventListener("click", () => {
+    const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Alina und Gino//Hochzeit//DE","BEGIN:VEVENT",
+      "UID:hochzeit-alina-gino-20270702@gskmedia","DTSTAMP:20261201T000000Z",
+      "DTSTART;TZID=Europe/Berlin:20270702T150000","DTEND;TZID=Europe/Berlin:20270703T020000",
+      "SUMMARY:Hochzeit Alina & Gino","LOCATION:" + C.ort.name + "\\, " + C.ort.strasse + "\\, " + C.ort.plz,
+      "DESCRIPTION:Ankommen ab 15:00 Uhr\\, freie Trauung um 15:30 Uhr. Zimmer ab 15:00 Uhr.",
+      "BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:Morgen ist die Hochzeit!","END:VALARM",
+      "END:VEVENT","END:VCALENDAR"].join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([ics], { type:"text/calendar" }));
+    a.download = "Hochzeit-Alina-Gino.ics"; document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  // ---------- Formular ----------
+  let eigen = {}; try { eigen = JSON.parse(localStorage.getItem(SPEICHER) || "{}"); } catch(e){}
+  if(!eigen.id){ eigen.id = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)); }
+  function merken(){ try { localStorage.setItem(SPEICHER, JSON.stringify(eigen)); } catch(e){} }
+
+  let namen = [], essen = {}, zimmerAnz = {};
+  const ARTEN = C.zimmerArten, MAXZ = C.maxZimmer || 4;
+  const ZIMMER = Object.fromEntries(ARTEN.map(a => [a.id, a.name])); ZIMMER.ez = ZIMMER.ez || "Einzelzimmer";
+  const euro = n => n.toLocaleString("de-DE") + " €";
+  const proKopf = a => { const x = a.preis / a.betten; return (Number.isInteger(x) ? "" : "rund ") + euro(Math.round(x)); };
+  $("#preis-liste").innerHTML = ARTEN.map(a => `<tr><td>${esc(a.name)}</td><td>${euro(a.preis)}</td><td>${proKopf(a)}</td></tr>`).join("");
+  const zimmerListe = () => ARTEN.flatMap(a => Array(zimmerAnz[a.id] || 0).fill(a.id));
+  const zimmerSumme = () => ARTEN.reduce((s, a) => s + (zimmerAnz[a.id] || 0), 0);
+  const eingabe = $("#namen-eingabe");
+  if(DEMO) $("#demo").hidden = false;
+  if(NACH_FRIST) $("#spaet-hinweis").hidden = false;
+
+  function teilen(t){ return t.split(/\s*(?:,|;|&|\+|\s+und\s+)\s*/i).map(s => s.replace(/\s+/g, " ").trim()).filter(Boolean); }
+  function nameDazu(t){
+    teilen(t).forEach(n => {
+      if(namen.length >= 8) return;
+      if(!namen.some(m => m.toLowerCase() === n.toLowerCase())) namen.push(n.slice(0, 60));
+    });
+    eingabe.value = ""; zeichneNamen();
+  }
+  function zeichneNamen(){
+    $$("#namen .chip").forEach(c => c.remove());
+    namen.forEach((n, i) => {
+      const c = document.createElement("span"); c.className = "chip";
+      c.innerHTML = `${esc(n)}<button type="button" aria-label="${esc(n)} entfernen">×</button>`;
+      c.querySelector("button").onclick = () => { namen.splice(i, 1); zeichneNamen(); eingabe.focus(); };
+      $("#namen").insertBefore(c, eingabe);
+    });
+    eingabe.placeholder = namen.length ? "Weitere Person …" : "Vor- und Nachname, dann Enter …";
+    $("#fehler-namen").hidden = true;
+    zeichnePersonen();
+  }
+  eingabe.addEventListener("keydown", e => {
+    if((e.key === "Enter" || e.key === ",") && eingabe.value.trim()){ e.preventDefault(); nameDazu(eingabe.value); }
+    else if(e.key === "Enter") e.preventDefault();
+    else if(e.key === "Backspace" && !eingabe.value && namen.length){ namen.pop(); zeichneNamen(); }
+  });
+  eingabe.addEventListener("input", () => { if(/[,;&]/.test(eingabe.value)) nameDazu(eingabe.value); });
+  eingabe.addEventListener("blur", () => { if(eingabe.value.trim()) nameDazu(eingabe.value); });
+  $("#namen").addEventListener("click", e => { if(e.target.id === "namen") eingabe.focus(); });
+
+  const MENUES = [["alles","Alles"],["vegetarisch","Vegetarisch"],["vegan","Vegan"]];
+  function zeichnePersonen(){
+    const box = $("#personen");
+    if(!namen.length){ box.innerHTML = `<p class="leer-hinweis">Tragt oben eure Namen ein, dann könnt ihr hier für jede Person auswählen.</p>`; return; }
+    box.innerHTML = namen.map((n, i) => {
+      const e = essen[n.toLowerCase()] || { menue:"alles", hinweis:"" };
+      return `<div class="person" data-name="${esc(n)}"><div class="person-name">${esc(n)}</div>
+        <div class="menue" role="radiogroup" aria-label="Essen für ${esc(n)}">${MENUES.map(([v, t]) =>
+          `<label><input type="radio" name="m${i}" value="${v}" ${e.menue === v ? "checked" : ""}><span>${t}</span></label>`).join("")}</div>
+        <input type="text" maxlength="120" placeholder="Unverträglichkeiten, z. B. Nüsse" value="${esc(e.hinweis)}" aria-label="Unverträglichkeiten von ${esc(n)}"></div>`;
+    }).join("");
+    $$("#personen .person").forEach(p => {
+      const key = p.dataset.name.toLowerCase();
+      const merk = () => essen[key] = { menue:(p.querySelector("input:checked") || {}).value || "alles", hinweis:p.querySelector("input[type=text]").value.trim() };
+      p.addEventListener("change", merk); p.addEventListener("input", merk);
+    });
+  }
+
+  function status(){ return (document.querySelector("input[name=status]:checked") || {}).value; }
+  function zimmerWahl(){ return (document.querySelector("input[name=zimmer]:checked") || {}).value; }
+  function sichtbar(){
+    $("#nur-zusage").hidden = status() !== "zusage";
+    $("#zimmer-liste").hidden = zimmerWahl() !== "ja";
+    const summe = zimmerSumme();
+    $("#zimmer-zeilen").innerHTML = ARTEN.map(a => { const n = zimmerAnz[a.id] || 0; return `<div class="zimmer-zeile${n ? " hat" : ""}">
+      <div class="z-art"><span>${esc(a.name)}</span><small>${euro(a.preis)} die Nacht, ${proKopf(a)} pro Person</small></div>
+      <div class="zaehler"><button type="button" data-z="${a.id}" data-d="-1" ${n ? "" : "disabled"} aria-label="Ein ${esc(a.name)} weniger">−</button><output aria-label="Anzahl ${esc(a.name)}">${n}</output><button type="button" data-z="${a.id}" data-d="1" ${summe >= MAXZ ? "disabled" : ""} aria-label="Ein ${esc(a.name)} mehr">+</button></div></div>`; }).join("");
+    const kosten = ARTEN.reduce((s, a) => s + (zimmerAnz[a.id] || 0) * a.preis, 0);
+    $("#zimmer-summe").textContent = summe ? `${summe} Zimmer, zusammen ${euro(kosten)} für die Nacht` : "";
+  }
+  $$("input[name=status], input[name=zimmer]").forEach(r => r.addEventListener("change", () => { $("#fehler-status").hidden = true; $("#fehler-zimmer").hidden = true; sichtbar(); }));
+  $("#zimmer-zeilen").addEventListener("click", e => {
+    const b = e.target.closest("[data-z]"); if(!b || b.disabled) return;
+    const id = b.dataset.z, d = +b.dataset.d;
+    if(d > 0 && zimmerSumme() >= MAXZ) return;
+    zimmerAnz[id] = Math.max(0, (zimmerAnz[id] || 0) + d);
+    $("#fehler-zimmer").hidden = true; sichtbar();
+    const neu = $(`#zimmer-zeilen [data-z="${id}"][data-d="${d}"]`); if(neu && !neu.disabled) neu.focus(); else { const o = $(`#zimmer-zeilen [data-z="${id}"][data-d="${-d}"]`); if(o) o.focus(); }
+  });
+  function fuchsArt(){ return (document.querySelector("input[name=fuchsart]:checked") || {}).value || ""; }
+  function fuchsZeigen(){ $("#fuchs-art").hidden = !$("#teilen").checked; }
+  $("#teilen").addEventListener("change", () => { $("#fehler-zimmer").hidden = true; fuchsZeigen(); });
+  $$("input[name=fuchsart]").forEach(r => r.addEventListener("change", () => {
+    $("#fehler-zimmer").hidden = true;
+    const ja = document.querySelector("input[name=zimmer][value=ja]");
+    if(fuchsArt() === "wechsel" && zimmerWahl() !== "ja" && ja){ ja.checked = true; sichtbar(); }
+  }));
+  document.querySelector("input[name=zimmer][value=nein]").addEventListener("change", () => { $("#teilen").checked = false; fuchsZeigen(); });
+
+  function fehler(id, text){ const f = $(id); f.textContent = text; f.hidden = false; }
+
+  function nutzlast(){
+    return { id:eigen.id, namen:namen.slice(), status:status(),
+      essen:namen.map(n => Object.assign({ name:n }, essen[n.toLowerCase()] || { menue:"alles", hinweis:"" })),
+      zimmer:status() === "zusage" && zimmerWahl() === "ja" ? zimmerListe() : [],
+      teilen:status() === "zusage" && zimmerWahl() !== "nein" && $("#teilen").checked,
+      teilenArt:status() === "zusage" && zimmerWahl() !== "nein" && $("#teilen").checked ? fuchsArt() : "",
+      fruehstueck:status() === "zusage" && zimmerWahl() === "ja" && $("#fruehstueck").checked,
+      song:status() === "zusage" ? $("#song").value.trim() : "",
+      nachricht:$("#nachricht").value.trim() };
+  }
+
+  $("#form").addEventListener("submit", async e => {
+    e.preventDefault();
+    if(eingabe.value.trim()) nameDazu(eingabe.value);
+    $("#meldung").textContent = "";
+    let ok = true;
+    if(!namen.length){ fehler("#fehler-namen", "Bitte tragt mindestens einen Namen ein."); ok = false; }
+    if(!status()){ fehler("#fehler-status", "Bitte wählt, ob ihr dabei seid."); ok = false; }
+    else if(status() === "zusage" && $("#teilen").checked && !fuchsArt()){ fehler("#fehler-zimmer", "Bitte wählt beim Sparfuchs, welche Variante zu euch passt."); ok = false; }
+    else if(status() === "zusage" && $("#teilen").checked && fuchsArt() === "wechsel" && !zimmerSumme()){ fehler("#fehler-zimmer", "Bitte wählt das Zimmer, das ihr fest buchen möchtet."); ok = false; }
+    else if(status() === "zusage" && !zimmerWahl() && !$("#teilen").checked){ fehler("#fehler-zimmer", "Bitte sagt uns, ob ihr ein Zimmer braucht."); ok = false; }
+    else if(status() === "zusage" && zimmerWahl() === "ja" && !zimmerSumme() && !$("#teilen").checked){ fehler("#fehler-zimmer", "Bitte wählt mindestens ein Zimmer oder setzt den Sparfuchs-Haken."); ok = false; }
+    if(!ok){ const f = $$(".fehler-feld").find(x => !x.hidden); if(f) f.scrollIntoView({ behavior:"smooth", block:"center" }); return; }
+
+    const p = nutzlast(), knopf = $("#senden");
+    knopf.disabled = true; knopf.textContent = "Wird gesendet …";
+    try {
+      let j;
+      if(DEMO){
+        const alle = JSON.parse(localStorage.getItem(SPEICHER + "-demo") || "{}");
+        alle[p.id] = Object.assign({}, p, { zeit:new Date().toISOString(), erst:(alle[p.id] || {}).erst || new Date().toISOString() });
+        localStorage.setItem(SPEICHER + "-demo", JSON.stringify(alle));
+        await new Promise(r => setTimeout(r, 500)); j = { ok:true };
+      } else {
+        j = await (await fetch(C.SCRIPT_URL, { method:"POST", body:JSON.stringify(p) })).json();
+      }
+      if(!j.ok) throw new Error(j.error || "Das hat nicht geklappt.");
+      eigen.antwort = p; merken();
+      danke(p);
+      requestAnimationFrame(() => {
+        const kopf = leiste.getBoundingClientRect().bottom > 0 && getComputedStyle(leiste).transform === "none" ? leiste.offsetHeight : 0;
+        window.scrollTo({ top: $("#danke").getBoundingClientRect().top + scrollY - kopf - 16, behavior: "smooth" });
+      });
+    } catch(err){
+      $("#meldung").textContent = err.message && !/fetch/i.test(err.message) ? err.message : "Keine Verbindung. Bitte versucht es gleich noch einmal.";
+    } finally {
+      knopf.disabled = false; knopf.textContent = "Antwort senden";
+    }
+  });
+
+  const MENUE_TEXT = { alles:"Alles", vegetarisch:"Vegetarisch", vegan:"Vegan" };
+  function zimmerText(l){
+    if(!l || !l.length) return "Kein eigenes Zimmer";
+    return Object.keys(ZIMMER).map(k => [k, l.filter(z => z === k).length]).filter(x => x[1]).map(([k, n]) => n + "× " + ZIMMER[k]).join(", ");
+  }
+  function liste(n){ return n.length > 1 ? n.slice(0, -1).join(", ") + " & " + n[n.length - 1] : n[0]; }
+  function danke(p){
+    $("#form").hidden = true; $("#danke").hidden = false;
+    const zu = p.status === "zusage", viele = p.namen.length > 1;
+    $("#danke-titel").innerHTML = zu ? `Wie schön, ${esc(p.namen.map(n => n.split(" ")[0]).join(" & "))}!` : `Schade, ${viele ? "ihr fehlt" : "du fehlst"} uns`;
+    $("#danke-text").textContent = viele
+      ? (zu ? "Eure Zusage ist bei uns angekommen. Wir freuen uns riesig auf euch." : "Danke, dass ihr Bescheid gesagt habt. Wir stoßen auf euch an.")
+      : (zu ? "Deine Zusage ist bei uns angekommen. Wir freuen uns riesig auf dich." : "Danke, dass du Bescheid gesagt hast. Wir stoßen auf dich an.");
+    const z = [["Name" + (viele ? "n" : ""), liste(p.namen)], ["Antwort", zu ? (viele ? "Wir sind dabei" : "Ich bin dabei") : "Leider nicht"]];
+    if(zu){
+      z.push(["Zimmer", (p.zimmer || []).length ? zimmerText(p.zimmer) : p.teilen ? "Noch keins ausgewählt" : "Kein Zimmer"]);
+      if(p.teilen) z.push(["Sparfuchs", p.teilenArt === "nur" ? "Nur im Mehrbettzimmer" : p.teilenArt === "wechsel" ? "Zimmer fest, Wechsel möglich" : (viele ? "Würden" : "Würde") + " ein Mehrbettzimmer teilen"]);
+      if(p.fruehstueck) z.push(["Frühstück", "Ja, am 3. Juli"]);
+      p.essen.forEach(e => z.push([e.name.split(" ")[0], (MENUE_TEXT[e.menue] || "Alles") + (e.hinweis ? ", " + e.hinweis : ""), "isst"]));
+      if(p.song) z.push(["Song", p.song]);
+    }
+    if(p.nachricht) z.push(["Nachricht", p.nachricht]);
+    letzteZeilen = z;
+    $("#zusammenfassung").innerHTML = z.map(([a, b, m]) => m ? `<li class="isst"><span>${esc(a)}</span><i>${esc(m)}</i><b>${esc(b)}</b></li>` : `<li><span>${esc(a)}</span><b>${esc(b)}</b></li>`).join("");
+    $("#hero-aktion").textContent = "Eure Antwort ansehen";
+  }
+  function fuellen(p){
+    namen = (p.namen || []).slice(); essen = {};
+    (p.essen || []).forEach(e => essen[String(e.name).toLowerCase()] = { menue:e.menue, hinweis:e.hinweis || "" });
+    zeichneNamen();
+    const s = document.querySelector(`input[name=status][value="${p.status}"]`); if(s) s.checked = true;
+    if(p.status === "zusage"){
+      const liste = Array.isArray(p.zimmer) ? p.zimmer : [];
+      const z = (liste.length || !p.teilen) && document.querySelector(`input[name=zimmer][value="${liste.length ? "ja" : "nein"}"]`); if(z) z.checked = true;
+      zimmerAnz = {}; liste.forEach(k => { if(ZIMMER[k]) zimmerAnz[k] = (zimmerAnz[k] || 0) + 1; });
+      $("#teilen").checked = !!p.teilen;
+      $$("input[name=fuchsart]").forEach(r => r.checked = r.value === p.teilenArt); fuchsZeigen();
+      $("#fruehstueck").checked = !!p.fruehstueck;
+    }
+    $("#song").value = p.song || "";
+    $("#nachricht").value = p.nachricht || "";
+    sichtbar();
+  }
+  // Antwortkarte als Bild (Canvas, ohne fremde Bibliothek)
+  let letzteZeilen = [];
+  function umbrechen(ctx, text, breite){
+    const w = String(text).split(" "), z = []; let l = "";
+    w.forEach(x => { const t = l ? l + " " + x : x; if(ctx.measureText(t).width > breite && l){ z.push(l); l = x; } else l = t; });
+    if(l) z.push(l); return z;
+  }
+  function karteZeichnen(ctx, W, malen){
+    const P = 96, innen = W - 2 * P, GRUEN = "#6f7f5e", TINTE = "#2a2b25", GRAU = "#6a685d", LINIE = "#e2dfd5";
+    const SERIF = '"Bodoni Moda", Didot, Georgia, serif', SANS = '"Jost", Arial, sans-serif';
+    let y = 120;
+    const mitte = (text, font, farbe, zeile) => { ctx.font = font; umbrechen(ctx, text, innen).forEach(l => { if(malen){ ctx.fillStyle = farbe; ctx.textAlign = "center"; ctx.fillText(l, W / 2, y); } y += zeile; }); };
+    ctx.font = "400 24px " + SANS; if("letterSpacing" in ctx) ctx.letterSpacing = "6px";
+    if(malen){ ctx.fillStyle = GRAU; ctx.textAlign = "center"; ctx.fillText("ALINA & GINO · 02.07.2027", W / 2, y); }
+    if("letterSpacing" in ctx) ctx.letterSpacing = "0px";
+    y += 70;
+    const R = 84, cy = y + R;
+    if(malen){
+      ctx.strokeStyle = "#b9c3ac"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(W / 2, cy, R, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = LINIE; ctx.beginPath(); ctx.arc(W / 2, cy, R - 10, 0, Math.PI * 2); ctx.stroke();
+      ctx.textAlign = "left"; ctx.textBaseline = "middle";
+      ctx.font = "400 60px " + SERIF; const a = ctx.measureText("A").width, g = ctx.measureText("G").width;
+      ctx.font = "italic 400 60px " + SERIF; const u = ctx.measureText("&").width;
+      let x = W / 2 - (a + u + g) / 2;
+      ctx.font = "400 60px " + SERIF; ctx.fillStyle = TINTE; ctx.fillText("A", x, cy + 4); x += a;
+      ctx.font = "italic 400 60px " + SERIF; ctx.fillStyle = GRUEN; ctx.fillText("&", x, cy + 4); x += u;
+      ctx.font = "400 60px " + SERIF; ctx.fillStyle = TINTE; ctx.fillText("G", x, cy + 4);
+      ctx.textBaseline = "alphabetic";
+    }
+    y = cy + R + 110;
+    mitte($("#danke-titel").textContent, "400 72px " + SERIF, TINTE, 84);
+    y += 18;
+    mitte($("#danke-text").textContent, "400 34px " + SERIF, "#3a3b33", 48);
+    y += 40;
+    letzteZeilen.forEach(([a, b, m]) => {
+      if(malen){ ctx.strokeStyle = LINIE; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(P, y); ctx.lineTo(W - P, y); ctx.stroke(); }
+      y += 62;
+      ctx.font = "300 30px " + SANS; const links = ctx.measureText(a).width;
+      ctx.font = "400 30px " + SANS; const zeilen = umbrechen(ctx, b, innen - links - (m ? 200 : 60));
+      if(malen){
+        ctx.font = "300 30px " + SANS; ctx.fillStyle = GRAU; ctx.textAlign = "left"; ctx.fillText(a, P, y);
+        if(m){ ctx.font = "italic 400 32px " + SERIF; ctx.fillStyle = GRUEN; ctx.textAlign = "center"; ctx.fillText(m, W / 2, y); }
+        ctx.font = "400 30px " + SANS; ctx.fillStyle = TINTE; ctx.textAlign = "right";
+        zeilen.forEach((l, i) => ctx.fillText(l, W - P, y + i * 42));
+      }
+      y += (zeilen.length - 1) * 42 + 32;
+    });
+    if(malen){ ctx.strokeStyle = LINIE; ctx.beginPath(); ctx.moveTo(P, y); ctx.lineTo(W - P, y); ctx.stroke(); }
+    y += 100;
+    ctx.font = "italic 400 30px " + SERIF;
+    if(malen){ ctx.fillStyle = GRAU; ctx.textAlign = "center"; ctx.fillText("Beverland Resort, Ostbevern", W / 2, y); }
+    return y + 110;
+  }
+  async function antwortBild(){
+    try { await document.fonts.ready; } catch(e){}
+    const W = 1080, c = document.createElement("canvas"), m = c.getContext("2d");
+    c.width = W; c.height = 3000; const H = Math.max(1350, karteZeichnen(m, W, false));
+    c.height = H; const ctx = c.getContext("2d");
+    ctx.fillStyle = "#fbf9f4"; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = "#d9d6cb"; ctx.lineWidth = 2; ctx.strokeRect(36, 36, W - 72, H - 72);
+    karteZeichnen(ctx, W, true);
+    return new Promise(r => c.toBlob(r, "image/png"));
+  }
+  $("#bild").onclick = async () => {
+    const knopf = $("#bild"), alt = knopf.textContent; knopf.disabled = true; knopf.textContent = "Bild wird erstellt …";
+    try {
+      const blob = await antwortBild(), name = "Antwort-Hochzeit-Alina-Gino.png";
+      const datei = new File([blob], name, { type:"image/png" });
+      if(navigator.canShare && navigator.canShare({ files:[datei] }) && matchMedia("(pointer:coarse)").matches){
+        try { await navigator.share({ files:[datei], title:"Unsere Antwort" }); } catch(e){}
+      } else {
+        const url = URL.createObjectURL(blob), a = document.createElement("a");
+        a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+      }
+    } finally { knopf.disabled = false; knopf.textContent = alt; }
+  };
+  $("#aendern").onclick = () => { $("#danke").hidden = true; $("#form").hidden = false; fuellen(eigen.antwort); $("#antwort").scrollIntoView({ behavior:"smooth" }); };
+
+  zeichnePersonen(); sichtbar();
+  if(eigen.antwort){ fuellen(eigen.antwort); danke(eigen.antwort); }
+  merken();
+
+  // Stand vom Server holen (falls im Dashboard geändert)
+  if(!DEMO && eigen.antwort){
+    fetch(C.SCRIPT_URL + "?id=" + encodeURIComponent(eigen.id) + "&t=" + Date.now()).then(r => r.json()).then(j => {
+      if(!j.ok || !j.eigen) return;
+      const s = j.eigen, n = s.essen && s.essen.length ? s.essen.map(e => e.name) : s.name.split(/\s*(?:,|&)\s*/);
+      eigen.antwort = { id:eigen.id, namen:n, status:s.status, essen:s.essen || [], zimmer:s.zimmer || [], teilen:!!s.teilen, teilenArt:s.teilenArt || "", fruehstueck:!!s.fruehstueck, song:s.song || "", nachricht:s.nachricht };
+      merken(); fuellen(eigen.antwort); danke(eigen.antwort);
+    }).catch(() => {});
+  }
+})();
+</script>
 </body>
 </html>
