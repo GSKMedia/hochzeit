@@ -410,9 +410,9 @@
     <div class="wrap">
       <div class="siegel-gross" aria-hidden="true"><span>A<em>&</em>G</span></div>
       <h2 id="h-einladung">Ihr seid herzlich eingeladen</h2>
-      <p class="lead">Nach dem Standesamt und einem Polterabend ist es so weit: Wir feiern unsere freie Trauung und möchten diesen Tag mit den Menschen verbringen, die uns am meisten bedeuten. Mit euch.</p>
+      <p class="lead">Nach dem Standesamt und einem feuchtfröhlichen Polterabend ist es so weit: Wir feiern unsere freie Trauung und möchten diesen Tag mit den Menschen verbringen, die uns am meisten bedeuten. Mit euch.</p>
       <p class="lead">Am <span data-feld="datumText">Freitag, 2. Juli 2027</span> im Beverland Resort in Ostbevern.</p>
-      <p class="lead" style="font-size:clamp(17px,1.8vw,20px);color:var(--grau);font-style:italic">Wir feiern diesen Tag im Kreis der Erwachsenen und bitten um Verständnis, dass Kinder nicht eingeladen sind.</p>
+      <p class="lead" style="font-size:clamp(17px,1.8vw,20px);color:var(--grau);font-style:italic">Wir feiern diesen Tag im Kreis der Erwachsenen und bitten um Verständnis, dass kleine Kinder nicht eingeladen sind.</p>
       <div class="standesamt">
         <figure><img src="standesamt-1.jpg" alt="Kuss im Korb der Drehleiter, Feuerwehrkameraden gratulieren" loading="lazy" width="1000" height="1333" style="object-position:50% 52%"></figure>
         <figure><img src="standesamt-2.jpg" alt="Alina und Gino lachen vor der Backsteinfassade" loading="lazy" width="1000" height="1333" style="object-position:50% 30%"></figure>
@@ -808,12 +808,14 @@
   function danke(p){
     $("#form").hidden = true; $("#danke").hidden = false;
     const zu = p.status === "zusage", viele = p.namen.length > 1;
-    $("#danke-titel").innerHTML = zu ? `Wie schön, ${esc(p.namen.map(n => n.split(" ")[0]).join(" & "))}!` : `Schade, ${viele ? "ihr" : "du"} fehlt uns`;
-    $("#danke-text").textContent = zu ? "Eure Zusage ist bei uns angekommen. Wir freuen uns riesig auf euch." : "Danke, dass ihr Bescheid gesagt habt. Wir stoßen auf euch an.";
-    const z = [["Name" + (viele ? "n" : ""), liste(p.namen)], ["Antwort", zu ? "Wir sind dabei" : "Leider nicht"]];
+    $("#danke-titel").innerHTML = zu ? `Wie schön, ${esc(p.namen.map(n => n.split(" ")[0]).join(" & "))}!` : `Schade, ${viele ? "ihr fehlt" : "du fehlst"} uns`;
+    $("#danke-text").textContent = viele
+      ? (zu ? "Eure Zusage ist bei uns angekommen. Wir freuen uns riesig auf euch." : "Danke, dass ihr Bescheid gesagt habt. Wir stoßen auf euch an.")
+      : (zu ? "Deine Zusage ist bei uns angekommen. Wir freuen uns riesig auf dich." : "Danke, dass du Bescheid gesagt hast. Wir stoßen auf dich an.");
+    const z = [["Name" + (viele ? "n" : ""), liste(p.namen)], ["Antwort", zu ? (viele ? "Wir sind dabei" : "Ich bin dabei") : "Leider nicht"]];
     if(zu){
       if((p.zimmer || []).length || p.teilen) z.push(["Zimmer", zimmerText(p.zimmer)]); else z.push(["Zimmer", "Kein Zimmer"]);
-      if(p.teilen) z.push(["Sparfuchs", "Würden ein Mehrbettzimmer teilen"]);
+      if(p.teilen) z.push(["Sparfuchs", (viele ? "Würden" : "Würde") + " ein Mehrbettzimmer teilen"]);
       if(p.fruehstueck) z.push(["Frühstück", "Ja, am 3. Juli"]);
       p.essen.forEach(e => z.push([e.name.split(" ")[0], (MENUE_TEXT[e.menue] || "Alles") + (e.hinweis ? ", " + e.hinweis : "")]));
       if(p.song) z.push(["Song", p.song]);
