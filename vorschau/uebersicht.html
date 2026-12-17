@@ -108,6 +108,10 @@
   .klein{ color:var(--hell); font-size:12.5px; }
   .aktionen{ display:flex; gap:6px; justify-content:flex-end; }
   .aktionen button{ width:36px; height:36px; border:1px solid var(--linie); background:var(--karte); cursor:pointer; color:var(--grau); transition:background-color .2s, border-color .2s, color .2s; }
+  .knopf-klein{ min-height:34px; padding:0 12px; border:1px solid var(--linie-stark); background:var(--karte); font:inherit; font-size:13px; color:var(--tinte); cursor:pointer; white-space:nowrap; transition:background-color .2s, border-color .2s; }
+  .knopf-klein:hover{ border-color:var(--gold); background:#fff; }
+  .knopf-klein[data-status="zusage"]{ border-color:var(--gold); color:var(--gold-tief); }
+  .eintragen{ display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px; }
   .aktionen button:hover{ border-color:var(--tinte); color:var(--tinte); }
   .aktionen button.weg:hover{ border-color:var(--rot); color:var(--rot); }
   .nichts{ padding:50px 20px; text-align:center; font-family:var(--serif); font-style:italic; font-size:20px; color:var(--hell); }
@@ -425,11 +429,11 @@
     const geantwortet = listeStatus().filter(e => e.antwort || e.erledigt).length;
     return `<div class="panel"><p><b>${geantwortet} von ${liste.length}</b> Einladungen haben sich gemeldet. Wer nicht automatisch erkannt wird, weil der Name anders geschrieben ist, könnt ihr von Hand abhaken.</p>
       <div class="knoepfe"><button class="knopf leer" type="button" data-liste="bearbeiten">Gästeliste bearbeiten</button></div></div>` +
-      (l.length ? `<table><thead><tr><th>Einladung</th><th>Stand</th><th>Erinnern</th><th>Hat Bescheid gegeben</th></tr></thead><tbody>${l.map(e => {
+      (l.length ? `<table><thead><tr><th>Einladung</th><th>Stand</th><th>Erinnern</th><th>Antwort eintragen</th></tr></thead><tbody>${l.map(e => {
         const st = e.antwort ? (e.antwort.status === "zusage" ? `<span class="marke zu">Zugesagt</span>` : `<span class="marke ab">Abgesagt</span>`) + `<br><span class="klein">als ${esc(e.antwort.name)}</span>`
           : e.erledigt ? `<span class="marke">Von Hand erledigt</span>` : `<span class="marke spaet">Offen</span>`;
         const wa = !e.antwort && !e.erledigt ? (e.telefon ? `<a class="wa" href="${esc(waLink(e))}" target="_blank" rel="noopener">${WA_ICON}Per WhatsApp erinnern</a>` : `<span class="klein">keine Nummer</span>`) : "";
-        return `<tr class="${e.antwort || e.erledigt ? "fertig" : ""}"><td class="name">${esc(e.einladung)}${e.personen !== e.einladung ? `<br><span class="klein">${esc(e.personen)}</span>` : ""}</td><td>${st}</td><td>${wa}</td><td>${e.antwort ? "" : `<label class="haken"><input type="checkbox" data-erledigt="${e.zeile}" ${e.erledigt ? "checked" : ""}> erledigt</label>`}</td></tr>`;
+        return `<tr class="${e.antwort || e.erledigt ? "fertig" : ""}"><td class="name">${esc(e.einladung)}${e.personen !== e.einladung ? `<br><span class="klein">${esc(e.personen)}</span>` : ""}</td><td>${st}</td><td>${wa}</td><td>${e.antwort ? `<button class="knopf-klein" type="button" data-bearb="${esc(e.antwort.id)}">Antwort ändern</button>` : `<div class="eintragen"><button class="knopf-klein" type="button" data-eintragen="${e.zeile}" data-status="zusage">Kommt</button><button class="knopf-klein" type="button" data-eintragen="${e.zeile}" data-status="absage">Kommt nicht</button></div><label class="haken"><input type="checkbox" data-erledigt="${e.zeile}" ${e.erledigt ? "checked" : ""}> nur abhaken</label>`}</td></tr>`;
       }).join("")}</tbody></table>` : leer("Niemand gefunden."));
   }
 
@@ -522,8 +526,8 @@
   // Bearbeiten, Löschen, Gästeliste, Fotos
   let bearbeiteId = null;
   // Dialog: bestehenden Eintrag bearbeiten oder (d = null) einen Gast nachtragen
-  function dialogOeffnen(d){
-    const neu = !d; d = d || { name:"", status:"zusage", zimmer:[], essen:[], teilen:false, teilenArt:"", fruehstueck:false };
+  function dialogOeffnen(d, vorlage){
+    const neu = !d; d = d || Object.assign({ name:"", status:"zusage", zimmer:[], essen:[], teilen:false, teilenArt:"", fruehstueck:false }, vorlage || {});
     bearbeiteId = neu ? "admin-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8) : d.id;
     $("#dlg-art").textContent = neu ? "Gast nachtragen" : "Eintrag bearbeiten";
     $("#dlg-titel").textContent = neu ? "Neue Antwort" : d.name;
@@ -535,7 +539,7 @@
     $("#d-fruehstueck").checked = !!d.fruehstueck;
     $("#d-essen").value = (d.essen || []).map(x => x.name + ": " + x.menue + (x.hinweis ? ", " + x.hinweis : "")).join("\n");
     $("#d-song").value = d.song || ""; $("#d-nachricht").value = d.nachricht || "";
-    $("#dlg").showModal(); if(neu) $("#d-namen").focus();
+    $("#dlg").showModal(); if(neu) $(d.name ? "#d-status" : "#d-namen").focus();
   }
   $("#nachtragen").onclick = () => dialogOeffnen(null);
   $("#inhalt").addEventListener("click", async e => {
@@ -546,6 +550,7 @@
       if(await laden({ was:"loeschen", id:d.id })) toast("Gelöscht");
     }
     if(b.dataset.bearb) dialogOeffnen(daten.find(x => x.id === b.dataset.bearb));
+    if(b.dataset.eintragen){ const g = liste.find(x => String(x.zeile) === b.dataset.eintragen); if(g) dialogOeffnen(null, { name:g.personen || g.einladung, status:b.dataset.status }); }
     if(b.dataset.fuechse){ nurFuechse = !nurFuechse; inhalt(); }
     if(b.dataset.liste === "bearbeiten"){ listeBearbeiten = true; zeichnen(); $("#liste-text").focus(); }
     if(b.dataset.liste === "abbrechen"){ listeBearbeiten = false; zeichnen(); }
