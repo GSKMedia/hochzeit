@@ -316,7 +316,14 @@
   .zimmer-summe{ margin:14px 0 0; font-family:var(--serif); font-size:20px; }
   .zimmer-summe:empty{ display:none; }
   .sparfuchs{ display:flex; gap:14px; align-items:flex-start; margin-top:18px; padding:16px 18px; border:1px dashed var(--gold-hell); background:var(--karte); cursor:pointer; font-size:15px; line-height:1.55; color:var(--grau); }
-  .sparfuchs.oben{ margin:0 0 16px; }
+  .sparfuchs.oben{ margin:0; }
+  .fuchs-box{ margin:0 0 16px; }
+  .fuchs-art{ border:1px dashed var(--gold-hell); border-top:0; background:var(--karte); padding:2px 18px 14px 52px; }
+  .fuchs-art .hinweis{ margin:0 0 8px; }
+  .fuchs-art label{ display:flex; gap:12px; align-items:flex-start; padding:10px 0; border-top:1px solid var(--linie); cursor:pointer; font-size:14.5px; line-height:1.5; color:var(--grau); }
+  .fuchs-art input{ width:18px; height:18px; margin:3px 0 0; flex:none; accent-color:var(--gold); }
+  .fuchs-art strong{ display:block; font-family:var(--serif); font-weight:400; font-size:19px; color:var(--tinte); }
+  @media (max-width:520px){ .fuchs-art{ padding-left:18px; } }
   .sparfuchs.fruehstueck{ border-style:solid; border-color:var(--linie); margin-top:10px; }
   .sparfuchs strong span{ font:inherit; }
   .sparfuchs input{ width:20px; height:20px; margin:3px 0 0; flex:none; accent-color:var(--gold); }
@@ -543,7 +550,14 @@
             <fieldset class="feld">
               <legend class="label">Braucht ihr ein Zimmer?</legend>
               <p class="hinweis" style="margin:-6px 0 14px">Wir reservieren für euch, die Kosten für die Übernachtung übernehmt ihr selbst.</p>
-              <label class="sparfuchs oben"><input type="checkbox" id="teilen"><span><strong>Sparfuchs</strong>Wir könnten uns vorstellen, ein Mehrbettzimmer mit anderen Gästen zu teilen. Pro Person wird es so günstiger, die Gruppen stellen wir danach in Absprache mit euch zusammen. Ein Zimmer müsst ihr dafür noch nicht auswählen.</span></label>
+              <div class="fuchs-box">
+                <label class="sparfuchs oben"><input type="checkbox" id="teilen"><span><strong>Sparfuchs</strong>Wir könnten uns vorstellen, ein Mehrbettzimmer mit anderen Gästen zu teilen. Pro Person wird es so günstiger, die Gruppen stellen wir danach in Absprache mit euch zusammen.</span></label>
+                <div class="fuchs-art" id="fuchs-art" role="radiogroup" aria-label="Welche Variante passt?" hidden>
+                  <p class="hinweis">Welche Variante passt zu euch?</p>
+                  <label><input type="radio" name="fuchsart" value="nur"><span><strong>Nur im Mehrbettzimmer</strong>Wir nehmen nur dann ein Zimmer, wenn wir es uns mit anderen teilen können. Ein Zimmer müsst ihr dafür nicht auswählen.</span></label>
+                  <label><input type="radio" name="fuchsart" value="wechsel"><span><strong>Zimmer fest, Wechsel möglich</strong>Wir buchen unser Zimmer unten fest, würden aber in ein Mehrbettzimmer wechseln, wenn sich eine Gruppe findet.</span></label>
+                </div>
+              </div>
               <div class="wahl">
                 <label><input type="radio" name="zimmer" value="ja"><strong>Ja, gerne</strong><small>Nacht vom 2. auf 3. Juli</small></label>
                 <label><input type="radio" name="zimmer" value="nein"><strong>Nein, danke</strong><small>Wir fahren nach Hause</small></label>
@@ -772,10 +786,15 @@
     $("#fehler-zimmer").hidden = true; sichtbar();
     const neu = $(`#zimmer-zeilen [data-z="${id}"][data-d="${d}"]`); if(neu && !neu.disabled) neu.focus(); else { const o = $(`#zimmer-zeilen [data-z="${id}"][data-d="${-d}"]`); if(o) o.focus(); }
   });
-  $("#teilen").addEventListener("change", () => {
+  function fuchsArt(){ return (document.querySelector("input[name=fuchsart]:checked") || {}).value || ""; }
+  function fuchsZeigen(){ $("#fuchs-art").hidden = !$("#teilen").checked; }
+  $("#teilen").addEventListener("change", () => { $("#fehler-zimmer").hidden = true; fuchsZeigen(); });
+  $$("input[name=fuchsart]").forEach(r => r.addEventListener("change", () => {
     $("#fehler-zimmer").hidden = true;
-  });
-  document.querySelector("input[name=zimmer][value=nein]").addEventListener("change", () => { $("#teilen").checked = false; });
+    const ja = document.querySelector("input[name=zimmer][value=ja]");
+    if(fuchsArt() === "wechsel" && zimmerWahl() !== "ja" && ja){ ja.checked = true; sichtbar(); }
+  }));
+  document.querySelector("input[name=zimmer][value=nein]").addEventListener("change", () => { $("#teilen").checked = false; fuchsZeigen(); });
 
   function fehler(id, text){ const f = $(id); f.textContent = text; f.hidden = false; }
 
@@ -784,6 +803,7 @@
       essen:namen.map(n => Object.assign({ name:n }, essen[n.toLowerCase()] || { menue:"alles", hinweis:"" })),
       zimmer:status() === "zusage" && zimmerWahl() === "ja" ? zimmerListe() : [],
       teilen:status() === "zusage" && zimmerWahl() !== "nein" && $("#teilen").checked,
+      teilenArt:status() === "zusage" && zimmerWahl() !== "nein" && $("#teilen").checked ? fuchsArt() : "",
       fruehstueck:status() === "zusage" && zimmerWahl() === "ja" && $("#fruehstueck").checked,
       song:status() === "zusage" ? $("#song").value.trim() : "",
       nachricht:$("#nachricht").value.trim() };
@@ -796,6 +816,8 @@
     let ok = true;
     if(!namen.length){ fehler("#fehler-namen", "Bitte tragt mindestens einen Namen ein."); ok = false; }
     if(!status()){ fehler("#fehler-status", "Bitte wählt, ob ihr dabei seid."); ok = false; }
+    else if(status() === "zusage" && $("#teilen").checked && !fuchsArt()){ fehler("#fehler-zimmer", "Bitte wählt beim Sparfuchs, welche Variante zu euch passt."); ok = false; }
+    else if(status() === "zusage" && $("#teilen").checked && fuchsArt() === "wechsel" && !zimmerSumme()){ fehler("#fehler-zimmer", "Bitte wählt das Zimmer, das ihr fest buchen möchtet."); ok = false; }
     else if(status() === "zusage" && !zimmerWahl() && !$("#teilen").checked){ fehler("#fehler-zimmer", "Bitte sagt uns, ob ihr ein Zimmer braucht."); ok = false; }
     else if(status() === "zusage" && zimmerWahl() === "ja" && !zimmerSumme() && !$("#teilen").checked){ fehler("#fehler-zimmer", "Bitte wählt mindestens ein Zimmer oder setzt den Sparfuchs-Haken."); ok = false; }
     if(!ok){ const f = $$(".fehler-feld").find(x => !x.hidden); if(f) f.scrollIntoView({ behavior:"smooth", block:"center" }); return; }
@@ -842,7 +864,7 @@
     const z = [["Name" + (viele ? "n" : ""), liste(p.namen)], ["Antwort", zu ? (viele ? "Wir sind dabei" : "Ich bin dabei") : "Leider nicht"]];
     if(zu){
       z.push(["Zimmer", (p.zimmer || []).length ? zimmerText(p.zimmer) : p.teilen ? "Noch keins ausgewählt" : "Kein Zimmer"]);
-      if(p.teilen) z.push(["Sparfuchs", (viele ? "Würden" : "Würde") + " ein Mehrbettzimmer teilen"]);
+      if(p.teilen) z.push(["Sparfuchs", p.teilenArt === "nur" ? "Nur im Mehrbettzimmer" : p.teilenArt === "wechsel" ? "Zimmer fest, Wechsel möglich" : (viele ? "Würden" : "Würde") + " ein Mehrbettzimmer teilen"]);
       if(p.fruehstueck) z.push(["Frühstück", "Ja, am 3. Juli"]);
       p.essen.forEach(e => z.push([e.name.split(" ")[0], (MENUE_TEXT[e.menue] || "Alles") + (e.hinweis ? ", " + e.hinweis : "")]));
       if(p.song) z.push(["Song", p.song]);
@@ -861,6 +883,7 @@
       const z = (liste.length || !p.teilen) && document.querySelector(`input[name=zimmer][value="${liste.length ? "ja" : "nein"}"]`); if(z) z.checked = true;
       zimmerAnz = {}; liste.forEach(k => { if(ZIMMER[k]) zimmerAnz[k] = (zimmerAnz[k] || 0) + 1; });
       $("#teilen").checked = !!p.teilen;
+      $$("input[name=fuchsart]").forEach(r => r.checked = r.value === p.teilenArt); fuchsZeigen();
       $("#fruehstueck").checked = !!p.fruehstueck;
     }
     $("#song").value = p.song || "";
@@ -878,7 +901,7 @@
     fetch(C.SCRIPT_URL + "?id=" + encodeURIComponent(eigen.id) + "&t=" + Date.now()).then(r => r.json()).then(j => {
       if(!j.ok || !j.eigen) return;
       const s = j.eigen, n = s.essen && s.essen.length ? s.essen.map(e => e.name) : s.name.split(/\s*(?:,|&)\s*/);
-      eigen.antwort = { id:eigen.id, namen:n, status:s.status, essen:s.essen || [], zimmer:s.zimmer || [], teilen:!!s.teilen, fruehstueck:!!s.fruehstueck, song:s.song || "", nachricht:s.nachricht };
+      eigen.antwort = { id:eigen.id, namen:n, status:s.status, essen:s.essen || [], zimmer:s.zimmer || [], teilen:!!s.teilen, teilenArt:s.teilenArt || "", fruehstueck:!!s.fruehstueck, song:s.song || "", nachricht:s.nachricht };
       merken(); fuellen(eigen.antwort); danke(eigen.antwort);
     }).catch(() => {});
   }

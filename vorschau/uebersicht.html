@@ -227,7 +227,7 @@
     <label><span>Antwort</span><select id="d-status"><option value="zusage">Zusage</option><option value="absage">Absage</option></select></label>
     <div class="reihe zimmer-raster" id="d-zimmer"></div>
     <p class="hinweis">Zimmer im Landhotel, zusammen höchstens 4.</p>
-    <label class="haken d-teilen"><input type="checkbox" id="d-teilen"> Sparfuchs: würde ein Mehrbettzimmer mit anderen teilen</label>
+    <label><span>Sparfuchs</span><select id="d-fuchs"><option value="">Kein Sparfuchs</option><option value="nur">Nur im Mehrbettzimmer</option><option value="wechsel">Zimmer fest, Wechsel möglich</option><option value="ja">Sparfuchs (ohne Angabe)</option></select></label>
     <label class="haken d-teilen"><input type="checkbox" id="d-fruehstueck"> Frühstück am 3. Juli</label>
     <label><span>Essen</span><textarea id="d-essen" rows="3"></textarea></label>
     <p class="hinweis">Eine Zeile pro Person: Name: alles/vegetarisch/vegan, Hinweis</p>
@@ -282,7 +282,7 @@
       return { ok:true, rolle:"Brautpaar (Vorschau)", galerie:g, ordner:"", liste:l, fotos:f,
         eintraege:Object.values(alle).map(a => { const zu = a.status === "zusage"; return {
           id:a.id, zeit:a.zeit, erst:a.erst, von:a.von || "Gast", spaet:new Date(a.erst) > FRIST,
-          name:nameAus(a.namen), status:a.status, personen:zu ? a.namen.length : 0, zimmer:zu ? (a.zimmer || []) : [], teilen:zu && !!a.teilen, fruehstueck:zu && !!a.fruehstueck,
+          name:nameAus(a.namen), status:a.status, personen:zu ? a.namen.length : 0, zimmer:zu ? (a.zimmer || []) : [], teilen:zu && !!a.teilen, teilenArt:zu && a.teilen ? (a.teilenArt || "") : "", fruehstueck:zu && !!a.fruehstueck,
           essen:zu ? a.essen : [], song:zu ? (a.song || "") : "", nachricht:a.nachricht }; }) };
     }
     const r = await fetch(C.SCRIPT_URL, { method:"POST", body:JSON.stringify(Object.assign({ aktion:"admin", key }, extra || {})) });
@@ -323,7 +323,8 @@
   const genutzt = l => ARTEN.filter(a => summe(l, a.id) || (!a.alt && a.id === "dz"));
   const zimmerListeText = (l, lang) => ARTEN.filter(a => summe(l, a.id)).map(a => summe(l, a.id) + (lang ? " " + a.name : "× " + kurz(a.id))).join(", ") || (lang ? "noch keine Zimmer" : "–");
   const zimmerText = d => ARTEN.filter(a => anzahl(d, a.id)).map(a => anzahl(d, a.id) + "× " + a.name).join("<br>");
-  const fuchs = d => (d.teilen ? ` <span class="marke fuchs">Sparfuchs</span>` : "") + (d.fruehstueck ? ` <span class="marke">Frühstück</span>` : "");
+  const fuchsText = d => !d.teilen ? "" : d.teilenArt === "nur" ? "nur Mehrbett" : d.teilenArt === "wechsel" ? "Wechsel möglich" : "würde teilen";
+  const fuchs = d => (d.teilen ? ` <span class="marke fuchs">Sparfuchs: ${fuchsText(d)}</span>` : "") + (d.fruehstueck ? ` <span class="marke">Frühstück</span>` : "");
   let nurFuechse = false;
 
   // ---------- Gästeliste abgleichen ----------
@@ -447,10 +448,10 @@
       const alle = zu().filter(d => (d.zimmer || []).length || d.teilen), fl = alle.filter(d => d.teilen);
       const l = alle.filter(d => !nurFuechse || d.teilen).filter(passt).sort((a, b) => a.name.localeCompare(b.name, "de"));
       const sp = genutzt(alle);
-      html = `<div class="panel"><p><b>${zimmerZahl(alle)} Zimmer</b> für ${alle.filter(d => (d.zimmer || []).length).reduce((s, d) => s + d.personen, 0)} Personen, zusammen ${euro(alle.reduce((s, d) => s + kosten(d), 0))} pro Nacht. <b>${fl.reduce((s, d) => s + d.personen, 0)} Sparfüchse</b> in ${fl.length} ${fl.length === 1 ? "Antwort" : "Antworten"} würden ein Mehrbettzimmer mit anderen teilen. <b>${alle.filter(d => d.fruehstueck).reduce((s, d) => s + d.personen, 0)} Personen</b> möchten frühstücken. Aus den Sparfüchsen könnt ihr Gruppenzimmer zusammenstellen und die Einträge danach anpassen.</p>
+      html = `<div class="panel"><p><b>${zimmerZahl(alle)} Zimmer</b> für ${alle.filter(d => (d.zimmer || []).length).reduce((s, d) => s + d.personen, 0)} Personen, zusammen ${euro(alle.reduce((s, d) => s + kosten(d), 0))} pro Nacht. <b>${fl.reduce((s, d) => s + d.personen, 0)} Sparfüchse</b> in ${fl.length} ${fl.length === 1 ? "Antwort" : "Antworten"} würden ein Mehrbettzimmer mit anderen teilen (${fl.filter(d => d.teilenArt === "nur").reduce((s, d) => s + d.personen, 0)} nur im Mehrbettzimmer, ${fl.filter(d => d.teilenArt === "wechsel").reduce((s, d) => s + d.personen, 0)} mit festem Zimmer und Wechsel möglich). <b>${alle.filter(d => d.fruehstueck).reduce((s, d) => s + d.personen, 0)} Personen</b> möchten frühstücken. Aus den Sparfüchsen könnt ihr Gruppenzimmer zusammenstellen und die Einträge danach anpassen.</p>
         <div class="knoepfe"><button class="knopf${nurFuechse ? "" : " leer"}" type="button" data-fuechse="1">${nurFuechse ? "Alle zeigen" : "Nur Sparfüchse zeigen"}</button></div></div>` +
         (l.length ? `<table><thead><tr><th>Name</th>${sp.map(a => `<th>${esc(a.name)}</th>`).join("")}<th>Personen</th><th>Kosten</th><th>Sparfuchs</th><th>Frühstück</th><th>Status</th><th>Angefragt am</th><th></th></tr></thead><tbody>${l.map(d =>
-        `<tr><td class="name">${esc(d.name)}</td>${sp.map(a => `<td class="zahl-z">${anzahl(d, a.id) || "–"}</td>`).join("")}<td class="zahl-z">${d.personen}</td><td class="zahl-z">${kosten(d) ? euro(kosten(d)) : "–"}</td><td>${d.teilen ? `<span class="marke fuchs">würde teilen</span>` : "–"}</td><td>${d.fruehstueck ? d.personen + " P." : "–"}</td><td>${!(d.zimmer || []).length ? `<span class="marke">nur Sparfuchs</span>` : d.spaet ? `<span class="marke spaet">nach Frist, nicht garantiert</span>` : `<span class="marke zu">in Frist</span>`}</td><td class="klein">${datum(d.erst)}</td><td>${knoepfe(d)}</td></tr>`).join("")}</tbody></table>` : leer(nurFuechse ? "Noch keine Sparfüchse." : "Noch niemand braucht ein Zimmer."));
+        `<tr><td class="name">${esc(d.name)}</td>${sp.map(a => `<td class="zahl-z">${anzahl(d, a.id) || "–"}</td>`).join("")}<td class="zahl-z">${d.personen}</td><td class="zahl-z">${kosten(d) ? euro(kosten(d)) : "–"}</td><td>${d.teilen ? `<span class="marke fuchs">${fuchsText(d)}</span>` : "–"}</td><td>${d.fruehstueck ? d.personen + " P." : "–"}</td><td>${!(d.zimmer || []).length ? `<span class="marke">nur Sparfuchs</span>` : d.spaet ? `<span class="marke spaet">nach Frist, nicht garantiert</span>` : `<span class="marke zu">in Frist</span>`}</td><td class="klein">${datum(d.erst)}</td><td>${knoepfe(d)}</td></tr>`).join("")}</tbody></table>` : leer(nurFuechse ? "Noch keine Sparfüchse." : "Noch niemand braucht ein Zimmer."));
       exp = [["Zimmerliste fürs Hotel (CSV)", "zimmer"]];
     }
     if(reiter === "essen"){
@@ -498,11 +499,11 @@
     const w = e.target.dataset.exp; if(!w) return;
     const zt = d => ARTEN.filter(a => anzahl(d, a.id)).map(a => anzahl(d, a.id) + "x " + a.name).join(", ");
     if(w === "gaeste") csv("Hochzeit-Gaeste.csv", ["Name", "Personen", "Zimmer", "Sparfuchs", "Frühstück", "Essen", "Song", "Nachricht", "Antwort am"],
-      zu().map(d => [d.name, d.personen, zt(d), d.teilen ? "ja" : "", d.fruehstueck ? "ja" : "", (d.essen || []).map(x => x.name + ": " + (MENUE[x.menue] || x.menue) + (x.hinweis ? " (" + x.hinweis + ")" : "")).join(" | "), d.song, d.nachricht, datum(d.erst)]));
+      zu().map(d => [d.name, d.personen, zt(d), fuchsText(d), d.fruehstueck ? "ja" : "", (d.essen || []).map(x => x.name + ": " + (MENUE[x.menue] || x.menue) + (x.hinweis ? " (" + x.hinweis + ")" : "")).join(" | "), d.song, d.nachricht, datum(d.erst)]));
     if(w === "zimmer"){
       const l = zu().filter(d => (d.zimmer || []).length || d.teilen), sp = genutzt(l);
       csv("Hochzeit-Zimmer.csv", ["Name", ...sp.map(a => a.name), "Personen", "Kosten pro Nacht", "Sparfuchs", "Frühstück Personen", "Nacht", "Bis zur Frist"],
-        l.map(d => [d.name, ...sp.map(a => anzahl(d, a.id)), d.personen, kosten(d), d.teilen ? "ja" : "", d.fruehstueck ? d.personen : "", "02.07. auf 03.07.2027", d.spaet ? "nein" : "ja"])
+        l.map(d => [d.name, ...sp.map(a => anzahl(d, a.id)), d.personen, kosten(d), fuchsText(d), d.fruehstueck ? d.personen : "", "02.07. auf 03.07.2027", d.spaet ? "nein" : "ja"])
           .concat([["Summe", ...sp.map(a => summe(l, a.id)), l.reduce((s, d) => s + d.personen, 0), l.reduce((s, d) => s + kosten(d), 0), l.filter(d => d.teilen).length, l.filter(d => d.fruehstueck).reduce((s, d) => s + d.personen, 0), "", ""]]));
     }
     if(w === "essen") csv("Hochzeit-Essen.csv", ["Person", "Gruppe", "Menü", "Unverträglichkeiten"],
@@ -515,7 +516,7 @@
   let bearbeiteId = null;
   // Dialog: bestehenden Eintrag bearbeiten oder (d = null) einen Gast nachtragen
   function dialogOeffnen(d){
-    const neu = !d; d = d || { name:"", status:"zusage", zimmer:[], essen:[], teilen:false, fruehstueck:false };
+    const neu = !d; d = d || { name:"", status:"zusage", zimmer:[], essen:[], teilen:false, teilenArt:"", fruehstueck:false };
     bearbeiteId = neu ? "admin-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8) : d.id;
     $("#dlg-art").textContent = neu ? "Gast nachtragen" : "Eintrag bearbeiten";
     $("#dlg-titel").textContent = neu ? "Neue Antwort" : d.name;
@@ -523,7 +524,7 @@
     $("#d-status").value = d.status;
     const arten = ARTEN.filter(a => !a.alt || anzahl(d, a.id));
     $("#d-zimmer").innerHTML = arten.map(a => `<label><span>${esc(a.name)}</span><input type="number" min="0" max="4" data-art="${a.id}" value="${anzahl(d, a.id)}"></label>`).join("");
-    $("#d-teilen").checked = !!d.teilen;
+    $("#d-fuchs").value = d.teilen ? (d.teilenArt || "ja") : "";
     $("#d-fruehstueck").checked = !!d.fruehstueck;
     $("#d-essen").value = (d.essen || []).map(x => x.name + ": " + x.menue + (x.hinweis ? ", " + x.hinweis : "")).join("\n");
     $("#d-song").value = d.song || ""; $("#d-nachricht").value = d.nachricht || "";
@@ -570,7 +571,7 @@
     }).filter(Boolean);
     if(!namen.length){ toast("Bitte mindestens einen Namen eintragen"); return; }
     const zimmer = $$("#d-zimmer input").flatMap(i => Array(Math.max(0, Math.min(4, Math.floor(Number(i.value) || 0)))).fill(i.dataset.art)).slice(0, C.maxZimmer || 4);
-    const eintrag = { id:bearbeiteId, namen, status:$("#d-status").value, essen, zimmer, teilen:$("#d-teilen").checked, fruehstueck:$("#d-fruehstueck").checked, song:$("#d-song").value.trim(), nachricht:$("#d-nachricht").value.trim() };
+    const eintrag = { id:bearbeiteId, namen, status:$("#d-status").value, essen, zimmer, teilen:!!$("#d-fuchs").value, teilenArt:["nur", "wechsel"].includes($("#d-fuchs").value) ? $("#d-fuchs").value : "", fruehstueck:$("#d-fruehstueck").checked, song:$("#d-song").value.trim(), nachricht:$("#d-nachricht").value.trim() };
     if(await laden({ was:"speichern", eintrag })) toast("Gespeichert");
   });
 
