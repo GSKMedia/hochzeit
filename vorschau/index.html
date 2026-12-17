@@ -100,14 +100,14 @@
   .leiste nav a:not(.knopf):hover{ color:var(--tinte); }
   .leiste .knopf{ min-height:40px; padding:0 20px; font-size:12px; }
   .burger{ display:none; width:44px; height:44px; margin-right:-10px; border:0; background:none; cursor:pointer; padding:0; flex-direction:column; align-items:center; justify-content:center; gap:5px; }
-  .burger i{ display:block; width:22px; height:1.5px; background:var(--tinte); transition:transform .3s var(--weich), opacity .2s; }
-  .burger[aria-expanded="true"] i:nth-child(1){ transform:translateY(6.5px) rotate(45deg); }
+  .burger i{ display:block; width:24px; height:2px; border-radius:2px; background:var(--tinte); transition:transform .3s var(--weich), opacity .2s; }
+  .burger[aria-expanded="true"] i:nth-child(1){ transform:translateY(7px) rotate(45deg); }
   .burger[aria-expanded="true"] i:nth-child(2){ opacity:0; }
-  .burger[aria-expanded="true"] i:nth-child(3){ transform:translateY(-6.5px) rotate(-45deg); }
+  .burger[aria-expanded="true"] i:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
   .hmenue{ position:absolute; top:64px; left:0; right:0; background:rgba(251,249,244,.98); border-bottom:1px solid var(--linie); padding:8px var(--rand) 22px; box-shadow:0 24px 40px -28px rgba(42,43,37,.35); }
   .hmenue a{ display:block; padding:14px 0; border-bottom:1px solid var(--linie); font-family:var(--serif); font-size:26px; line-height:1.2; text-decoration:none; }
   .hmenue a:last-child{ border-bottom:0; color:var(--gold-tief); font-style:italic; }
-  @media (max-width:860px){ .leiste nav a:not(.knopf){ display:none; } .burger{ display:flex; } .leiste nav{ gap:14px; } }
+  @media (max-width:860px){ .leiste nav a:not(.knopf){ display:none; } .burger{ display:flex; } .leiste nav{ gap:14px; } .leiste{ transform:none; } .hero{ padding-top:84px !important; } }
   @media (min-width:861px){ .hmenue{ display:none !important; } }
 
   /* ---------- Hero ---------- */
@@ -641,7 +641,7 @@
   menue.addEventListener("click", e => { if(e.target.closest("a")) menueZu(); });
   document.addEventListener("keydown", e => { if(e.key === "Escape" && !menue.hidden){ menueZu(); burger.focus(); } });
   document.addEventListener("click", e => { if(!menue.hidden && !e.target.closest("#leiste")) menueZu(); });
-  new IntersectionObserver(([e]) => { leiste.classList.toggle("an", !e.isIntersecting); if(e.isIntersecting) menueZu(); }, { threshold:0.05 }).observe($(".hero"));
+  new IntersectionObserver(([e]) => { leiste.classList.toggle("an", !e.isIntersecting); }, { threshold:0.05 }).observe($(".hero"));
 
   // Countdown
   const ziel = new Date(C.datumISO).getTime();
