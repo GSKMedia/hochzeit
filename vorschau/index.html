@@ -386,6 +386,11 @@
   footer .klein{ margin-top:26px; font-size:15px; letter-spacing:.02em; color:var(--hell); }
   .nach-oben{ display:inline-block; margin-top:60px; font-size:14px; letter-spacing:.02em; color:var(--grau); }
 
+  .scroll-hinweis{ position:fixed; left:50%; bottom:18px; z-index:40; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:6px; padding:10px 18px 8px; border-radius:999px; background:rgba(251,249,244,.88); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); font-family:var(--serif); font-style:italic; font-size:15px; color:var(--gold-tief); text-decoration:none; transition:opacity .5s ease, transform .5s ease; }
+  .scroll-hinweis svg{ width:18px; height:18px; animation:hinweis-wippen 1.8s ease-in-out infinite; }
+  .scroll-hinweis.weg{ opacity:0; transform:translate(-50%, 12px); pointer-events:none; }
+  @keyframes hinweis-wippen{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(5px); } }
+
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{ animation:none !important; transition:none !important; }
     [data-ein]{ opacity:1; transform:none; }
@@ -436,6 +441,10 @@
       </figure>
     </div>
   </section>
+  <a href="#tag" class="scroll-hinweis" id="scroll-hinweis" aria-label="Weiter zum Ablauf">
+    <span>Weiterlesen</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+  </a>
 
   <!-- EINLADUNG -->
   <section class="einladung" aria-labelledby="h-einladung">
@@ -661,6 +670,9 @@
   // Kopfleiste nach dem Hero
   const leiste = $("#leiste");
   const burger = $("#burger"), menue = $("#menue");
+  const hinweis = $("#scroll-hinweis");
+  const hinweisPruefen = () => hinweis.classList.toggle("weg", scrollY > 140);
+  addEventListener("scroll", hinweisPruefen, { passive:true }); hinweisPruefen();
   function menueZu(){ menue.hidden = true; burger.setAttribute("aria-expanded", "false"); burger.setAttribute("aria-label", "Menü öffnen"); }
   burger.addEventListener("click", () => { const auf = menue.hidden; menue.hidden = !auf; burger.setAttribute("aria-expanded", String(auf)); burger.setAttribute("aria-label", auf ? "Menü schließen" : "Menü öffnen"); });
   menue.addEventListener("click", e => { if(e.target.closest("a")) menueZu(); });
