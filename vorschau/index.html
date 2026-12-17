@@ -355,6 +355,8 @@
   .zusammenfassung li{ display:flex; justify-content:space-between; gap:20px; padding:13px 0; border-bottom:1px solid var(--linie); font-size:15px; }
   .zusammenfassung li span:first-child{ color:var(--grau); white-space:nowrap; }
   .zusammenfassung li b{ font-weight:400; text-align:right; }
+  .zusammenfassung li.isst{ display:grid; grid-template-columns:1fr auto 1fr; align-items:baseline; }
+  .zusammenfassung li.isst i{ font-family:var(--serif); font-style:italic; font-size:17px; color:var(--gold-tief); }
   [hidden]{ display:none !important; }
   /* gleicher Schwarz-Weiß-Ton wie auf der Einladungskarte */
   .bogen-bild img, .standesamt img{ filter:grayscale(1) sepia(.14) contrast(1.04) brightness(1.02); }
@@ -866,11 +868,11 @@
       z.push(["Zimmer", (p.zimmer || []).length ? zimmerText(p.zimmer) : p.teilen ? "Noch keins ausgewählt" : "Kein Zimmer"]);
       if(p.teilen) z.push(["Sparfuchs", p.teilenArt === "nur" ? "Nur im Mehrbettzimmer" : p.teilenArt === "wechsel" ? "Zimmer fest, Wechsel möglich" : (viele ? "Würden" : "Würde") + " ein Mehrbettzimmer teilen"]);
       if(p.fruehstueck) z.push(["Frühstück", "Ja, am 3. Juli"]);
-      p.essen.forEach(e => z.push([e.name.split(" ")[0], (MENUE_TEXT[e.menue] || "Alles") + (e.hinweis ? ", " + e.hinweis : "")]));
+      p.essen.forEach(e => z.push([e.name.split(" ")[0], (MENUE_TEXT[e.menue] || "Alles") + (e.hinweis ? ", " + e.hinweis : ""), "isst"]));
       if(p.song) z.push(["Song", p.song]);
     }
     if(p.nachricht) z.push(["Nachricht", p.nachricht]);
-    $("#zusammenfassung").innerHTML = z.map(([a, b]) => `<li><span>${esc(a)}</span><b>${esc(b)}</b></li>`).join("");
+    $("#zusammenfassung").innerHTML = z.map(([a, b, m]) => m ? `<li class="isst"><span>${esc(a)}</span><i>${esc(m)}</i><b>${esc(b)}</b></li>` : `<li><span>${esc(a)}</span><b>${esc(b)}</b></li>`).join("");
     $("#hero-aktion").textContent = "Eure Antwort ansehen";
   }
   function fuellen(p){
