@@ -329,11 +329,18 @@
 
   // ---------- Gästeliste abgleichen ----------
   const teile = s => String(s || "").split(/\s*(?:,|&|\+|\/|\bund\b)\s*/i).map(x => x.trim()).filter(Boolean);
-  const woerter = s => String(s).toLowerCase().replace(/ß/g, "ss").normalize("NFD").replace(/[̀-ͯ]/g, "").split(/[^a-z]+/).filter(w => w.length > 1);
+  const woerter = s => String(s).toLowerCase().replace(/ß/g, "ss").replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").normalize("NFD").replace(/[̀-ͯ]/g, "").split(/[^a-z]+/).filter(w => w.length > 1);
+  // Spitznamen: Kurzform -> mögliche lange Formen
+  const SPITZ = { tobi:["tobias"], chris:["christian","christoph","christopher","christina","christine"], andy:["andreas","andre"], kathi:["katharina","kathrin","katrin","katja"], melly:["melanie"], sylli:["sylvia","silvia","sylvie"], nati:["natalie","nathalie","natascha"], johnny:["johannes","jonathan","jonas"], nica:["nicole","veronica","veronika","annika"], hille:["hildegard","hilde"], kay:["kai"], marvin:["marwin"] };
+  const wortGleich = (x, y) => {
+    if(x === y) return true;
+    if((SPITZ[x] || []).includes(y) || (SPITZ[y] || []).includes(x)) return true;
+    return false;
+  };
   const gleich = (a, b) => {
     const A = woerter(a), B = woerter(b); if(!A.length || !B.length) return false;
     const [k, g] = A.length <= B.length ? [A, B] : [B, A];
-    return k.every(w => g.includes(w));
+    return k.every(w => g.some(v => wortGleich(w, v)));
   };
   function antwortFuer(e){
     const namen = teile(e.personen || e.einladung);
