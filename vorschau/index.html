@@ -524,7 +524,7 @@
             <fieldset class="feld">
               <legend class="label">Braucht ihr ein Zimmer?</legend>
               <p class="hinweis" style="margin:-6px 0 14px">Wir reservieren für euch, die Kosten für die Übernachtung übernehmt ihr selbst.</p>
-              <label class="sparfuchs oben"><input type="checkbox" id="teilen"><span><strong>Sparfuchs</strong>Wir könnten uns vorstellen, ein Mehrbettzimmer mit anderen Gästen zu teilen. Pro Person wird es so günstiger, die Gruppen stellen wir danach in Absprache mit euch zusammen.</span></label>
+              <label class="sparfuchs oben"><input type="checkbox" id="teilen"><span><strong>Sparfuchs</strong>Wir könnten uns vorstellen, ein Mehrbettzimmer mit anderen Gästen zu teilen. Pro Person wird es so günstiger, die Gruppen stellen wir danach in Absprache mit euch zusammen. Ein Zimmer müsst ihr dafür noch nicht auswählen.</span></label>
               <div class="wahl">
                 <label><input type="radio" name="zimmer" value="ja"><strong>Ja, gerne</strong><small>Nacht vom 2. auf 3. Juli</small></label>
                 <label><input type="radio" name="zimmer" value="nein"><strong>Nein, danke</strong><small>Wir fahren nach Hause</small></label>
@@ -749,8 +749,6 @@
   });
   $("#teilen").addEventListener("change", () => {
     $("#fehler-zimmer").hidden = true;
-    const ja = document.querySelector("input[name=zimmer][value=ja]");
-    if($("#teilen").checked && zimmerWahl() !== "ja" && ja){ ja.checked = true; sichtbar(); }
   });
   document.querySelector("input[name=zimmer][value=nein]").addEventListener("change", () => { $("#teilen").checked = false; });
 
@@ -760,7 +758,7 @@
     return { id:eigen.id, namen:namen.slice(), status:status(),
       essen:namen.map(n => Object.assign({ name:n }, essen[n.toLowerCase()] || { menue:"alles", hinweis:"" })),
       zimmer:status() === "zusage" && zimmerWahl() === "ja" ? zimmerListe() : [],
-      teilen:status() === "zusage" && zimmerWahl() === "ja" && $("#teilen").checked,
+      teilen:status() === "zusage" && zimmerWahl() !== "nein" && $("#teilen").checked,
       fruehstueck:status() === "zusage" && zimmerWahl() === "ja" && $("#fruehstueck").checked,
       song:status() === "zusage" ? $("#song").value.trim() : "",
       nachricht:$("#nachricht").value.trim() };
@@ -773,7 +771,7 @@
     let ok = true;
     if(!namen.length){ fehler("#fehler-namen", "Bitte tragt mindestens einen Namen ein."); ok = false; }
     if(!status()){ fehler("#fehler-status", "Bitte wählt, ob ihr dabei seid."); ok = false; }
-    else if(status() === "zusage" && !zimmerWahl()){ fehler("#fehler-zimmer", "Bitte sagt uns, ob ihr ein Zimmer braucht."); ok = false; }
+    else if(status() === "zusage" && !zimmerWahl() && !$("#teilen").checked){ fehler("#fehler-zimmer", "Bitte sagt uns, ob ihr ein Zimmer braucht."); ok = false; }
     else if(status() === "zusage" && zimmerWahl() === "ja" && !zimmerSumme() && !$("#teilen").checked){ fehler("#fehler-zimmer", "Bitte wählt mindestens ein Zimmer oder setzt den Sparfuchs-Haken."); ok = false; }
     if(!ok){ const f = $$(".fehler-feld").find(x => !x.hidden); if(f) f.scrollIntoView({ behavior:"smooth", block:"center" }); return; }
 
@@ -814,7 +812,7 @@
       : (zu ? "Deine Zusage ist bei uns angekommen. Wir freuen uns riesig auf dich." : "Danke, dass du Bescheid gesagt hast. Wir stoßen auf dich an.");
     const z = [["Name" + (viele ? "n" : ""), liste(p.namen)], ["Antwort", zu ? (viele ? "Wir sind dabei" : "Ich bin dabei") : "Leider nicht"]];
     if(zu){
-      if((p.zimmer || []).length || p.teilen) z.push(["Zimmer", zimmerText(p.zimmer)]); else z.push(["Zimmer", "Kein Zimmer"]);
+      z.push(["Zimmer", (p.zimmer || []).length ? zimmerText(p.zimmer) : p.teilen ? "Noch keins ausgewählt" : "Kein Zimmer"]);
       if(p.teilen) z.push(["Sparfuchs", (viele ? "Würden" : "Würde") + " ein Mehrbettzimmer teilen"]);
       if(p.fruehstueck) z.push(["Frühstück", "Ja, am 3. Juli"]);
       p.essen.forEach(e => z.push([e.name.split(" ")[0], (MENUE_TEXT[e.menue] || "Alles") + (e.hinweis ? ", " + e.hinweis : "")]));
@@ -831,7 +829,7 @@
     const s = document.querySelector(`input[name=status][value="${p.status}"]`); if(s) s.checked = true;
     if(p.status === "zusage"){
       const liste = Array.isArray(p.zimmer) ? p.zimmer : [];
-      const z = document.querySelector(`input[name=zimmer][value="${liste.length || p.teilen ? "ja" : "nein"}"]`); if(z) z.checked = true;
+      const z = (liste.length || !p.teilen) && document.querySelector(`input[name=zimmer][value="${liste.length ? "ja" : "nein"}"]`); if(z) z.checked = true;
       zimmerAnz = {}; liste.forEach(k => { if(ZIMMER[k]) zimmerAnz[k] = (zimmerAnz[k] || 0) + 1; });
       $("#teilen").checked = !!p.teilen;
       $("#fruehstueck").checked = !!p.fruehstueck;
