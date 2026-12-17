@@ -349,6 +349,8 @@
 
   .danke{ text-align:center; padding:clamp(10px,3vw,30px) 0; }
   .danke .siegel-gross{ margin-bottom:30px; }
+  .danke-knoepfe{ display:flex; flex-wrap:wrap; gap:12px; justify-content:center; }
+  @media (max-width:520px){ .danke-knoepfe .knopf{ flex:1 1 100%; } }
   .danke h3{ font-size:clamp(40px,5vw,58px); margin-bottom:18px; }
   .danke h3 em{ color:var(--gold); font-style:italic; }
   .zusammenfassung{ list-style:none; padding:0; margin:28px auto 34px; max-width:520px; text-align:left; }
@@ -597,7 +599,10 @@
           <h3 id="danke-titel">Danke, ihr Lieben</h3>
           <p class="lead" id="danke-text"></p>
           <ul class="zusammenfassung" id="zusammenfassung"></ul>
-          <button class="knopf leer" type="button" id="aendern">Antwort ändern</button>
+          <div class="danke-knoepfe">
+            <button class="knopf" type="button" id="bild">Als Bild speichern</button>
+            <button class="knopf leer" type="button" id="aendern">Antwort ändern</button>
+          </div>
         </div>
       </div>
     </div>
@@ -872,6 +877,7 @@
       if(p.song) z.push(["Song", p.song]);
     }
     if(p.nachricht) z.push(["Nachricht", p.nachricht]);
+    letzteZeilen = z;
     $("#zusammenfassung").innerHTML = z.map(([a, b, m]) => m ? `<li class="isst"><span>${esc(a)}</span><i>${esc(m)}</i><b>${esc(b)}</b></li>` : `<li><span>${esc(a)}</span><b>${esc(b)}</b></li>`).join("");
     $("#hero-aktion").textContent = "Eure Antwort ansehen";
   }
@@ -892,6 +898,83 @@
     $("#nachricht").value = p.nachricht || "";
     sichtbar();
   }
+  // Antwortkarte als Bild (Canvas, ohne fremde Bibliothek)
+  let letzteZeilen = [];
+  function umbrechen(ctx, text, breite){
+    const w = String(text).split(" "), z = []; let l = "";
+    w.forEach(x => { const t = l ? l + " " + x : x; if(ctx.measureText(t).width > breite && l){ z.push(l); l = x; } else l = t; });
+    if(l) z.push(l); return z;
+  }
+  function karteZeichnen(ctx, W, malen){
+    const P = 96, innen = W - 2 * P, GRUEN = "#6f7f5e", TINTE = "#2a2b25", GRAU = "#6a685d", LINIE = "#e2dfd5";
+    const SERIF = '"Bodoni Moda", Didot, Georgia, serif', SANS = '"Jost", Arial, sans-serif';
+    let y = 120;
+    const mitte = (text, font, farbe, zeile) => { ctx.font = font; umbrechen(ctx, text, innen).forEach(l => { if(malen){ ctx.fillStyle = farbe; ctx.textAlign = "center"; ctx.fillText(l, W / 2, y); } y += zeile; }); };
+    ctx.font = "400 24px " + SANS; if("letterSpacing" in ctx) ctx.letterSpacing = "6px";
+    if(malen){ ctx.fillStyle = GRAU; ctx.textAlign = "center"; ctx.fillText("ALINA & GINO · 02.07.2027", W / 2, y); }
+    if("letterSpacing" in ctx) ctx.letterSpacing = "0px";
+    y += 70;
+    const R = 84, cy = y + R;
+    if(malen){
+      ctx.strokeStyle = "#b9c3ac"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(W / 2, cy, R, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = LINIE; ctx.beginPath(); ctx.arc(W / 2, cy, R - 10, 0, Math.PI * 2); ctx.stroke();
+      ctx.textAlign = "left"; ctx.textBaseline = "middle";
+      ctx.font = "400 60px " + SERIF; const a = ctx.measureText("A").width, g = ctx.measureText("G").width;
+      ctx.font = "italic 400 60px " + SERIF; const u = ctx.measureText("&").width;
+      let x = W / 2 - (a + u + g) / 2;
+      ctx.font = "400 60px " + SERIF; ctx.fillStyle = TINTE; ctx.fillText("A", x, cy + 4); x += a;
+      ctx.font = "italic 400 60px " + SERIF; ctx.fillStyle = GRUEN; ctx.fillText("&", x, cy + 4); x += u;
+      ctx.font = "400 60px " + SERIF; ctx.fillStyle = TINTE; ctx.fillText("G", x, cy + 4);
+      ctx.textBaseline = "alphabetic";
+    }
+    y = cy + R + 110;
+    mitte($("#danke-titel").textContent, "400 72px " + SERIF, TINTE, 84);
+    y += 18;
+    mitte($("#danke-text").textContent, "400 34px " + SERIF, "#3a3b33", 48);
+    y += 40;
+    letzteZeilen.forEach(([a, b, m]) => {
+      if(malen){ ctx.strokeStyle = LINIE; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(P, y); ctx.lineTo(W - P, y); ctx.stroke(); }
+      y += 62;
+      ctx.font = "300 30px " + SANS; const links = ctx.measureText(a).width;
+      ctx.font = "400 30px " + SANS; const zeilen = umbrechen(ctx, b, innen - links - (m ? 200 : 60));
+      if(malen){
+        ctx.font = "300 30px " + SANS; ctx.fillStyle = GRAU; ctx.textAlign = "left"; ctx.fillText(a, P, y);
+        if(m){ ctx.font = "italic 400 32px " + SERIF; ctx.fillStyle = GRUEN; ctx.textAlign = "center"; ctx.fillText(m, W / 2, y); }
+        ctx.font = "400 30px " + SANS; ctx.fillStyle = TINTE; ctx.textAlign = "right";
+        zeilen.forEach((l, i) => ctx.fillText(l, W - P, y + i * 42));
+      }
+      y += (zeilen.length - 1) * 42 + 32;
+    });
+    if(malen){ ctx.strokeStyle = LINIE; ctx.beginPath(); ctx.moveTo(P, y); ctx.lineTo(W - P, y); ctx.stroke(); }
+    y += 100;
+    ctx.font = "italic 400 30px " + SERIF;
+    if(malen){ ctx.fillStyle = GRAU; ctx.textAlign = "center"; ctx.fillText("Beverland Resort, Ostbevern", W / 2, y); }
+    return y + 110;
+  }
+  async function antwortBild(){
+    try { await document.fonts.ready; } catch(e){}
+    const W = 1080, c = document.createElement("canvas"), m = c.getContext("2d");
+    c.width = W; c.height = 3000; const H = Math.max(1350, karteZeichnen(m, W, false));
+    c.height = H; const ctx = c.getContext("2d");
+    ctx.fillStyle = "#fbf9f4"; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = "#d9d6cb"; ctx.lineWidth = 2; ctx.strokeRect(36, 36, W - 72, H - 72);
+    karteZeichnen(ctx, W, true);
+    return new Promise(r => c.toBlob(r, "image/png"));
+  }
+  $("#bild").onclick = async () => {
+    const knopf = $("#bild"), alt = knopf.textContent; knopf.disabled = true; knopf.textContent = "Bild wird erstellt …";
+    try {
+      const blob = await antwortBild(), name = "Antwort-Hochzeit-Alina-Gino.png";
+      const datei = new File([blob], name, { type:"image/png" });
+      if(navigator.canShare && navigator.canShare({ files:[datei] }) && matchMedia("(pointer:coarse)").matches){
+        try { await navigator.share({ files:[datei], title:"Unsere Antwort" }); } catch(e){}
+      } else {
+        const url = URL.createObjectURL(blob), a = document.createElement("a");
+        a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+      }
+    } finally { knopf.disabled = false; knopf.textContent = alt; }
+  };
   $("#aendern").onclick = () => { $("#danke").hidden = true; $("#form").hidden = false; fuellen(eigen.antwort); $("#antwort").scrollIntoView({ behavior:"smooth" }); };
 
   zeichnePersonen(); sichtbar();
