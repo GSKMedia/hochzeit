@@ -98,7 +98,9 @@
   .leiste nav{ display:flex; gap:30px; align-items:center; }
   .leiste nav a:not(.knopf){ font-size:12px; letter-spacing:.24em; text-transform:uppercase; text-decoration:none; color:var(--grau); }
   .leiste nav a:not(.knopf):hover{ color:var(--tinte); }
-  .leiste .knopf{ min-height:40px; padding:0 20px; font-size:12px; }
+  .leiste .knopf{ min-height:38px; padding:0 16px; font-size:11.5px; }
+  .leiste .knopf.leer{ border-color:var(--gold-hell); color:var(--grau); background:transparent; }
+  .leiste .knopf.leer:hover{ border-color:var(--gold); color:var(--tinte); }
   .burger{ display:none; width:44px; height:44px; margin-right:-10px; border:0; background:none; cursor:pointer; padding:0; flex-direction:column; align-items:center; justify-content:center; gap:5px; }
   .burger i{ display:block; width:24px; height:2px; border-radius:2px; background:var(--tinte); transition:transform .3s var(--weich), opacity .2s; }
   .burger[aria-expanded="true"] i:nth-child(1){ transform:translateY(7px) rotate(45deg); }
@@ -401,7 +403,7 @@
     <a href="#ort">Anreise</a>
     <a href="#trauzeugen">Trauzeugen</a>
     <a href="galerie.html">Galerie</a>
-    <a href="#antwort" class="knopf">Antworten</a>
+    <a href="#antwort" class="knopf leer">Antworten</a>
     <button type="button" class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menue"><i></i><i></i><i></i></button>
   </nav>
   <div class="hmenue" id="menue" hidden>
