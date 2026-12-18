@@ -125,7 +125,7 @@
   .hero-aktionen{ display:flex; flex-wrap:wrap; gap:12px; }
   .bogen{ position:relative; justify-self:center; width:min(100%, 470px); aspect-ratio:4/5.4; }
   .bogen::before{ content:""; position:absolute; inset:-14px; border:1px solid var(--gold-hell); border-radius:999px 999px 0 0; }
-  .bogen-bild{ position:absolute; inset:0; overflow:hidden; border-radius:999px 999px 0 0; background:#d7d6cd; }
+  .bogen-bild{ position:absolute; inset:0; overflow:hidden; border-radius:999px 999px 0 0; clip-path:inset(0 round 999px 999px 0 0); -webkit-mask-image:-webkit-radial-gradient(white, black); isolation:isolate; background:#d7d6cd; }
   .bogen-bild img{ width:100%; height:100%; object-fit:cover; object-position:50% 30%; transform:scale(1.04); transition:transform 1.6s var(--weich); }
   .bogen:hover .bogen-bild img{ transform:scale(1.07); }
   .bogen-siegel{
@@ -159,8 +159,6 @@
   @keyframes siegelEin{ from{ opacity:0; transform:scale(.7) rotate(-12deg); } }
   .auftauchen main > section:not(.hero) .wrap > *{ opacity:0; transform:translate3d(0,14px,0); transition:opacity .9s cubic-bezier(.25,.6,.3,1), transform .9s cubic-bezier(.25,.6,.3,1); transition-delay:var(--v,0ms); }
   .auftauchen main > section:not(.hero) .wrap > .da{ opacity:1; transform:none; }
-  .auftauchen img[loading="lazy"]{ opacity:0; transition:opacity .7s ease-out; }
-  .auftauchen img[loading="lazy"].bild-da{ opacity:1; }
   @media (max-width:860px){
     .hero{ min-height:0; padding-bottom:28px !important; padding-top:80px !important; }
     .hero .wrap{ gap:22px; }
@@ -177,7 +175,7 @@
   [data-ein]{ opacity:0; transform:translateY(18px); }
   .geladen [data-ein]{ opacity:1; transform:none; transition:opacity 1.2s var(--weich), transform 1.2s var(--weich); transition-delay:calc(var(--d,0) * 120ms + 100ms); }
   .geladen .bogen-bild img{ animation:bildEin 2.4s var(--weich) both; }
-  @keyframes bildEin{ from{ transform:scale(1.14); filter:blur(6px) brightness(1.1); } }
+  @keyframes bildEin{ from{ transform:scale(1.14); filter:grayscale(1) sepia(.14) contrast(1.04) brightness(1.1) blur(6px); } }
 
   /* ---------- Einladung ---------- */
   .einladung{ text-align:center; }
@@ -344,14 +342,16 @@
   .zimmer-summe{ margin:14px 0 0; font-family:var(--serif); font-size:20px; }
   .zimmer-summe:empty{ display:none; }
   .sparfuchs{ display:flex; gap:14px; align-items:flex-start; margin-top:18px; padding:16px 18px; border:1px dashed var(--gold-hell); background:var(--karte); cursor:pointer; font-size:15px; line-height:1.55; color:var(--grau); }
-  .sparfuchs.oben{ margin:0; }
-  .fuchs-box{ margin:0 0 16px; }
-  .fuchs-art{ border:1px dashed var(--gold-hell); border-top:0; background:var(--karte); padding:2px 18px 14px 52px; }
-  .fuchs-art .hinweis{ margin:0 0 8px; }
-  .fuchs-art label{ display:flex; gap:12px; align-items:flex-start; padding:10px 0; border-top:1px solid var(--linie); cursor:pointer; font-size:14.5px; line-height:1.5; color:var(--grau); }
-  .fuchs-art input{ width:18px; height:18px; margin:3px 0 0; flex:none; accent-color:var(--gold); }
-  .fuchs-art strong{ display:block; font-family:var(--serif); font-weight:400; font-size:19px; color:var(--tinte); }
-  @media (max-width:520px){ .fuchs-art{ padding-left:18px; } }
+  .wahl-drei{ grid-template-columns:repeat(3,1fr); }
+  .wahl-drei em{ font-style:normal; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold-tief); }
+  .wahl-drei .fuchs-wahl{ border-style:dashed; border-color:var(--gold); }
+  .wahl-drei .fuchs-wahl:has(input:checked) em{ color:var(--gold-hell); }
+  .fuchs-info{ margin:12px 0 0; padding:14px 18px; border:1px dashed var(--gold-hell); background:var(--karte); font-size:15px; line-height:1.55; color:var(--grau); }
+  .betten-hinweis{ margin:10px 0 0; padding:12px 16px; border-left:2px solid var(--gold); background:var(--karte); font-size:15px; line-height:1.5; color:var(--tinte); }
+  @media (max-width:640px){
+    .wahl-drei{ grid-template-columns:1fr; }
+    .wahl-drei label{ min-height:0; padding:16px 18px; }
+  }
   .sparfuchs.fruehstueck{ border-style:solid; border-color:var(--linie); margin-top:10px; }
   .sparfuchs strong span{ font:inherit; }
   .sparfuchs input{ width:20px; height:20px; margin:3px 0 0; flex:none; accent-color:var(--gold); }
@@ -473,9 +473,9 @@
       <p class="lead">Am <span data-feld="datumText">Freitag, 2. Juli 2027</span> im Beverland Resort in Ostbevern.</p>
       <p class="lead" style="font-size:clamp(17px,1.8vw,20px);color:var(--grau);font-style:italic">Wir feiern diesen Tag im Kreis der Erwachsenen und bitten um Verständnis, dass kleine Kinder nicht eingeladen sind.</p>
       <div class="standesamt">
-        <figure><img src="standesamt-1.jpg" alt="Kuss im Korb der Drehleiter, Feuerwehrkameraden gratulieren" loading="lazy" width="1000" height="1333" style="object-position:50% 52%"></figure>
-        <figure><img src="standesamt-2.jpg" alt="Alina und Gino lachen vor der Backsteinfassade" loading="lazy" width="1000" height="1333" style="object-position:50% 30%"></figure>
-        <figure><img src="standesamt-3.jpg" alt="Selfie über den Dächern von Münster mit Brautstrauß" loading="lazy" width="1400" height="1050" style="object-position:58% 50%"></figure>
+        <figure><img src="standesamt-1.jpg" alt="Kuss im Korb der Drehleiter, Feuerwehrkameraden gratulieren" decoding="async" width="1000" height="1333" style="object-position:50% 52%"></figure>
+        <figure><img src="standesamt-2.jpg" alt="Alina und Gino lachen vor der Backsteinfassade" decoding="async" width="1000" height="1333" style="object-position:50% 30%"></figure>
+        <figure><img src="standesamt-3.jpg" alt="Selfie über den Dächern von Münster mit Brautstrauß" decoding="async" width="1400" height="1050" style="object-position:58% 50%"></figure>
       </div>
       <div class="countdown" aria-label="Countdown bis zur Trauung">
         <div><b id="cd-t">000</b><span>Tage</span></div>
@@ -504,7 +504,7 @@
   <!-- ORT -->
   <section class="ort" id="ort" aria-labelledby="h-ort">
     <div class="wrap">
-      <figure class="ortsbild" style="margin-left:0;margin-right:0"><img src="beverland.jpg" alt="Das Beverland Resort von oben: Backsteinhäuser, der Pool mit der Insel, Felder ringsum" loading="lazy" width="1280" height="960" style="object-position:50% 58%"></figure>
+      <figure class="ortsbild" style="margin-left:0;margin-right:0"><img src="beverland.jpg" alt="Das Beverland Resort von oben: Backsteinhäuser, der Pool mit der Insel, Felder ringsum" decoding="async" width="1280" height="960" style="object-position:50% 58%"></figure>
       <div class="raster">
       <div>
         <h2 id="h-ort">Wo wir feiern</h2>
@@ -582,25 +582,21 @@
 
             <fieldset class="feld">
               <legend class="label">Braucht ihr ein Zimmer?</legend>
-              <p class="hinweis" style="margin:-6px 0 14px">Wir reservieren für euch, die Kosten für die Übernachtung übernehmt ihr selbst.</p>
-              <div class="fuchs-box">
-                <label class="sparfuchs oben"><input type="checkbox" id="teilen"><span><strong>Sparfuchs</strong>Wir könnten uns vorstellen, ein Mehrbettzimmer mit anderen Gästen zu teilen. Pro Person wird es so günstiger, die Gruppen stellen wir danach in Absprache mit euch zusammen.</span></label>
-                <div class="fuchs-art" id="fuchs-art" role="radiogroup" aria-label="Welche Variante passt?" hidden>
-                  <p class="hinweis">Welche Variante passt zu euch?</p>
-                  <label><input type="radio" name="fuchsart" value="nur"><span><strong>Nur im Mehrbettzimmer</strong>Wir nehmen nur dann ein Zimmer, wenn wir es uns mit anderen teilen können. Ein Zimmer müsst ihr dafür nicht auswählen.</span></label>
-                  <label><input type="radio" name="fuchsart" value="wechsel"><span><strong>Zimmer fest, Wechsel möglich</strong>Wir buchen unser Zimmer unten fest, würden aber in ein Mehrbettzimmer wechseln, wenn sich eine Gruppe findet.</span></label>
-                </div>
-              </div>
-              <div class="wahl">
-                <label><input type="radio" name="zimmer" value="ja"><strong>Ja, gerne</strong><small>Nacht vom 2. auf 3. Juli</small></label>
+              <p class="hinweis" style="margin:-6px 0 14px">Wir reservieren für euch, die Kosten für die Übernachtung übernehmt ihr bitte selbst.</p>
+              <div class="wahl wahl-drei">
+                <label><input type="radio" name="zimmer" value="ja"><strong>Ja, eigenes Zimmer</strong><small>Wir buchen fest für die Nacht vom 2. auf 3. Juli</small></label>
+                <label class="fuchs-wahl"><input type="radio" name="zimmer" value="mehrbett"><em>Sparfuchs</em><strong>Nur Mehrbettzimmer</strong><small>Wir teilen euch ein. Im 4-Bett-Zimmer z. B. ca. <span id="fuchs-ab">48</span> € pro Person, alle Preise siehe Preisliste oben.</small></label>
                 <label><input type="radio" name="zimmer" value="nein"><strong>Nein, danke</strong><small>Wir fahren nach Hause</small></label>
               </div>
+              <p class="fuchs-info" id="fuchs-info" hidden>Ihr müsst kein Zimmer auswählen. Wir stellen aus allen Sparfüchsen Mehrbettzimmer zusammen und sprechen die Gruppen mit euch ab, bevor wir beim Hotel buchen.</p>
               <div class="zimmer-liste" id="zimmer-liste" hidden>
                 <p class="hinweis zimmer-frage">Welche Zimmer braucht ihr? Bis zu 4 Zimmer.</p>
                 <div id="zimmer-zeilen"></div>
                 <p class="zimmer-summe" id="zimmer-summe" aria-live="polite"></p>
-                <label class="sparfuchs fruehstueck"><input type="checkbox" id="fruehstueck"><span><strong>Frühstück am Morgen</strong>Wir möchten am 3. Juli im Hotel frühstücken, ca. <span data-feld="fruehstueckPreis">11</span> € pro Person, zahlt ihr direkt vor Ort.</span></label>
+                <p class="betten-hinweis" id="betten-hinweis" aria-live="polite" hidden></p>
+                <label class="sparfuchs"><input type="checkbox" id="teilen"><span><strong>Wechsel möglich</strong>Falls sich eine Gruppe findet, würden wir auch in ein günstigeres Mehrbettzimmer umziehen.</span></label>
               </div>
+              <label class="sparfuchs fruehstueck" id="fruehstueck-box" hidden><input type="checkbox" id="fruehstueck"><span><strong>Frühstück am Morgen</strong>Wir möchten am 3. Juli im Hotel frühstücken, ca. <span data-feld="fruehstueckPreis">11</span> € pro Person, zahlt ihr bitte direkt vor Ort.</span></label>
               <p class="spaet" id="spaet-hinweis" hidden>Die Frist für Zimmer ist vorbei. Wir fragen gern beim Hotel nach, können euch aber kein Zimmer mehr garantieren.</p>
               <p class="fehler-feld" id="fehler-zimmer" hidden></p>
             </fieldset>
@@ -695,10 +691,6 @@
     const io = new IntersectionObserver(es => {
       es.filter(e => e.isIntersecting).forEach((e, i) => { e.target.style.setProperty("--v", Math.min(i, 4) * 90 + "ms"); e.target.classList.add("da"); io.unobserve(e.target); });
     }, { rootMargin:"0px 0px 8% 0px" });
-    document.querySelectorAll('img[loading="lazy"]').forEach(img => {
-      const da = () => img.classList.add("bild-da");
-      if(img.complete && img.naturalWidth) da(); else { img.addEventListener("load", da, { once:true }); img.addEventListener("error", da, { once:true }); }
-    });
     teile.forEach(el => io.observe(el));
   }
   function menueZu(){ menue.hidden = true; burger.setAttribute("aria-expanded", "false"); burger.setAttribute("aria-label", "Menü öffnen"); }
@@ -786,6 +778,7 @@
     eingabe.placeholder = namen.length ? "Weitere Person …" : "Vor- und Nachname, dann Enter …";
     $("#fehler-namen").hidden = true;
     zeichnePersonen();
+    if(typeof sichtbar === "function" && $("#zimmer-zeilen")) sichtbar();
   }
   eingabe.addEventListener("keydown", e => {
     if((e.key === "Enter" || e.key === ",") && eingabe.value.trim()){ e.preventDefault(); nameDazu(eingabe.value); }
@@ -819,12 +812,20 @@
   function sichtbar(){
     $("#nur-zusage").hidden = status() !== "zusage";
     $("#zimmer-liste").hidden = zimmerWahl() !== "ja";
+    $("#fuchs-info").hidden = zimmerWahl() !== "mehrbett";
+    $("#fruehstueck-box").hidden = !["ja", "mehrbett"].includes(zimmerWahl());
     const summe = zimmerSumme();
     $("#zimmer-zeilen").innerHTML = ARTEN.map(a => { const n = zimmerAnz[a.id] || 0; return `<div class="zimmer-zeile${n ? " hat" : ""}">
       <div class="z-art"><span>${esc(a.name)}</span><small>${euro(a.preis)} die Nacht, ${proKopf(a)} pro Person</small></div>
       <div class="zaehler"><button type="button" data-z="${a.id}" data-d="-1" ${n ? "" : "disabled"} aria-label="Ein ${esc(a.name)} weniger">−</button><output aria-label="Anzahl ${esc(a.name)}">${n}</output><button type="button" data-z="${a.id}" data-d="1" ${summe >= MAXZ ? "disabled" : ""} aria-label="Ein ${esc(a.name)} mehr">+</button></div></div>`; }).join("");
     const kosten = ARTEN.reduce((s, a) => s + (zimmerAnz[a.id] || 0) * a.preis, 0);
     $("#zimmer-summe").textContent = summe ? `${summe} Zimmer, zusammen ${euro(kosten)} für die Nacht` : "";
+    // Hinweis, wenn deutlich mehr Betten als Personen gewählt sind oder das Limit erreicht ist
+    const betten = ARTEN.reduce((s, a) => s + (zimmerAnz[a.id] || 0) * (a.betten || 0), 0), leute = namen.length;
+    const h = $("#betten-hinweis"); let text = "";
+    if(summe && leute && betten > leute + 1) text = `Das sind ${betten} Betten für ${leute} ${leute === 1 ? "Person" : "Personen"}. Passt das so? Wenn ihr für andere mitbucht, schreibt uns gern unten eine Nachricht.`;
+    if(summe >= MAXZ) text = `Mehr als ${MAXZ} Zimmer gehen über das Formular nicht. ` + (text ? text.replace(/^Das sind/, "Zudem sind es") : "Braucht ihr mehr, schreibt uns unten eine Nachricht.");
+    h.textContent = text; h.hidden = !text;
   }
   $$("input[name=status], input[name=zimmer]").forEach(r => r.addEventListener("change", () => { $("#fehler-status").hidden = true; $("#fehler-zimmer").hidden = true; sichtbar(); }));
   $("#zimmer-zeilen").addEventListener("click", e => {
@@ -835,15 +836,7 @@
     $("#fehler-zimmer").hidden = true; sichtbar();
     const neu = $(`#zimmer-zeilen [data-z="${id}"][data-d="${d}"]`); if(neu && !neu.disabled) neu.focus(); else { const o = $(`#zimmer-zeilen [data-z="${id}"][data-d="${-d}"]`); if(o) o.focus(); }
   });
-  function fuchsArt(){ return (document.querySelector("input[name=fuchsart]:checked") || {}).value || ""; }
-  function fuchsZeigen(){ $("#fuchs-art").hidden = !$("#teilen").checked; }
-  $("#teilen").addEventListener("change", () => { $("#fehler-zimmer").hidden = true; fuchsZeigen(); });
-  $$("input[name=fuchsart]").forEach(r => r.addEventListener("change", () => {
-    $("#fehler-zimmer").hidden = true;
-    const ja = document.querySelector("input[name=zimmer][value=ja]");
-    if(fuchsArt() === "wechsel" && zimmerWahl() !== "ja" && ja){ ja.checked = true; sichtbar(); }
-  }));
-  document.querySelector("input[name=zimmer][value=nein]").addEventListener("change", () => { $("#teilen").checked = false; fuchsZeigen(); });
+  { const z4 = ARTEN.find(a => a.betten === 4); if(z4) $("#fuchs-ab").textContent = Math.round(z4.preis / 4); }
 
   function fehler(id, text){ const f = $(id); f.textContent = text; f.hidden = false; }
 
@@ -851,9 +844,9 @@
     return { id:eigen.id, namen:namen.slice(), status:status(),
       essen:namen.map(n => Object.assign({ name:n }, essen[n.toLowerCase()] || { menue:"alles", hinweis:"" })),
       zimmer:status() === "zusage" && zimmerWahl() === "ja" ? zimmerListe() : [],
-      teilen:status() === "zusage" && zimmerWahl() !== "nein" && $("#teilen").checked,
-      teilenArt:status() === "zusage" && zimmerWahl() !== "nein" && $("#teilen").checked ? fuchsArt() : "",
-      fruehstueck:status() === "zusage" && zimmerWahl() === "ja" && $("#fruehstueck").checked,
+      teilen:status() === "zusage" && (zimmerWahl() === "mehrbett" || (zimmerWahl() === "ja" && $("#teilen").checked)),
+      teilenArt:status() !== "zusage" ? "" : zimmerWahl() === "mehrbett" ? "nur" : zimmerWahl() === "ja" && $("#teilen").checked ? "wechsel" : "",
+      fruehstueck:status() === "zusage" && ["ja", "mehrbett"].includes(zimmerWahl()) && $("#fruehstueck").checked,
       song:status() === "zusage" ? $("#song").value.trim() : "",
       nachricht:$("#nachricht").value.trim() };
   }
@@ -865,10 +858,8 @@
     let ok = true;
     if(!namen.length){ fehler("#fehler-namen", "Bitte tragt mindestens einen Namen ein."); ok = false; }
     if(!status()){ fehler("#fehler-status", "Bitte wählt, ob ihr dabei seid."); ok = false; }
-    else if(status() === "zusage" && $("#teilen").checked && !fuchsArt()){ fehler("#fehler-zimmer", "Bitte wählt beim Sparfuchs, welche Variante zu euch passt."); ok = false; }
-    else if(status() === "zusage" && $("#teilen").checked && fuchsArt() === "wechsel" && !zimmerSumme()){ fehler("#fehler-zimmer", "Bitte wählt das Zimmer, das ihr fest buchen möchtet."); ok = false; }
-    else if(status() === "zusage" && !zimmerWahl() && !$("#teilen").checked){ fehler("#fehler-zimmer", "Bitte sagt uns, ob ihr ein Zimmer braucht."); ok = false; }
-    else if(status() === "zusage" && zimmerWahl() === "ja" && !zimmerSumme() && !$("#teilen").checked){ fehler("#fehler-zimmer", "Bitte wählt mindestens ein Zimmer oder setzt den Sparfuchs-Haken."); ok = false; }
+    else if(status() === "zusage" && !zimmerWahl()){ fehler("#fehler-zimmer", "Bitte sagt uns, ob ihr ein Zimmer braucht."); ok = false; }
+    else if(status() === "zusage" && zimmerWahl() === "ja" && !zimmerSumme()){ fehler("#fehler-zimmer", "Bitte wählt mindestens ein Zimmer. Wollt ihr nur ein günstiges Mehrbettzimmer, nehmt „Sparfuchs“."); ok = false; }
     if(!ok){ const f = $$(".fehler-feld").find(x => !x.hidden); if(f) f.scrollIntoView({ behavior:"smooth", block:"center" }); return; }
 
     const p = nutzlast(), knopf = $("#senden");
@@ -912,7 +903,7 @@
       : (zu ? "Deine Zusage ist bei uns angekommen. Wir freuen uns riesig auf dich." : "Danke, dass du Bescheid gesagt hast. Wir stoßen auf dich an.");
     const z = [["Name" + (viele ? "n" : ""), liste(p.namen)], ["Antwort", zu ? (viele ? "Wir sind dabei" : "Ich bin dabei") : "Leider nicht"]];
     if(zu){
-      z.push(["Zimmer", (p.zimmer || []).length ? zimmerText(p.zimmer) : p.teilen ? "Noch keins ausgewählt" : "Kein Zimmer"]);
+      z.push(["Zimmer", (p.zimmer || []).length ? zimmerText(p.zimmer) : p.teilen ? "Mehrbettzimmer, ihr teilt uns ein" : "Kein Zimmer"]);
       if(p.teilen) z.push(["Sparfuchs", p.teilenArt === "nur" ? "Nur im Mehrbettzimmer" : p.teilenArt === "wechsel" ? "Zimmer fest, Wechsel möglich" : (viele ? "Würden" : "Würde") + " ein Mehrbettzimmer teilen"]);
       if(p.fruehstueck) z.push(["Frühstück", "Ja, am 3. Juli"]);
       p.essen.forEach(e => z.push([e.name.split(" ")[0], (MENUE_TEXT[e.menue] || "Alles") + (e.hinweis ? ", " + e.hinweis : ""), "isst"]));
@@ -930,10 +921,10 @@
     const s = document.querySelector(`input[name=status][value="${p.status}"]`); if(s) s.checked = true;
     if(p.status === "zusage"){
       const liste = Array.isArray(p.zimmer) ? p.zimmer : [];
-      const z = (liste.length || !p.teilen) && document.querySelector(`input[name=zimmer][value="${liste.length ? "ja" : "nein"}"]`); if(z) z.checked = true;
+      const wahl = liste.length ? "ja" : p.teilen ? "mehrbett" : "nein";
+      const z = document.querySelector(`input[name=zimmer][value="${wahl}"]`); if(z) z.checked = true;
       zimmerAnz = {}; liste.forEach(k => { if(ZIMMER[k]) zimmerAnz[k] = (zimmerAnz[k] || 0) + 1; });
-      $("#teilen").checked = !!p.teilen;
-      $$("input[name=fuchsart]").forEach(r => r.checked = r.value === p.teilenArt); fuchsZeigen();
+      $("#teilen").checked = !!(p.teilen && liste.length);
       $("#fruehstueck").checked = !!p.fruehstueck;
     }
     $("#song").value = p.song || "";
